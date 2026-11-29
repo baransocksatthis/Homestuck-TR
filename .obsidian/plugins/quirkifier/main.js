@@ -8,7 +8,10 @@
  *
  * Parts of the text that are formatting, not words, are hidden from the quirk so it can't break them:
  * color tags like <span style="color:#008282">, codes like &lt;, [[links]], %% comments %%,
- * `code`, web addresses, and the chat handle at the start of a line (GC:, CG:, ...).
+ * `code`, web addresses. The chat handle (GC:, CG:, ...) and the color tags around a line are cut off
+ * first, so the start and end of what the quirk gets are the start and end of the words themselves.
+ *
+ * Asterisks are escaped afterwards (* becomes \*), so they show up instead of making text italic.
  */
 const obsidian = require("obsidian");
 
@@ -31,8 +34,9 @@ const PROTECTED = new RegExp(
 );
 const PLACEHOLDER_BASE = 0xe000; // Unicode "private use" characters: never in real text, never letters
 const PLACEHOLDER = /[-]/g;
-// A chat handle at the start of a line, after any quote marks, list bullets or hidden tags.
-const HANDLE = /^((?:\s|>|[-*+]\s|[-])*)([A-Z]{2,3}:\s?)/;
+// What can come before the words: spaces, quote marks, list bullets. (>:] is a face, not a quote mark.)
+const LINE_START = /^(?:\s+|>(?=[\s>]|[A-Z]{2,3}:)|(?:[-*+]|\d+[.)])\s+)/;
+const HANDLE = /^[A-Z]{2,3}:\s?/;
 
 /* ---------- helpers that quirks.js can use ---------- */
 
@@ -109,6 +113,39 @@ function loadQuirks(code) {
 
 /* ---------- applying a quirk safely ---------- */
 
+/** Puts a backslash before every * that doesn't have one, so it isn't read as italic or bold. */
+function escapeAsterisks(text) {
+  return text.replace(/(\\*)\*/g, (all, slashes) => (slashes.length % 2 ? all : slashes + "\\*"));
+}
+
+/** Splits a masked line into [what comes before the words, the words, what comes after them]. */
+function splitLine(masked, kept, keepHandle) {
+  const isTag = (ch) => {
+    const part = kept[ch.charCodeAt(0) - PLACEHOLDER_BASE];
+    return part !== undefined && part.startsWith("<");
+  };
+  let start = 0;
+  let handleDone = false;
+  while (start < masked.length) {
+    const rest = masked.slice(start);
+    const handle = !handleDone && rest.match(HANDLE);
+    if (handle) {
+      if (!keepHandle) break;
+      start += handle[0].length;
+      handleDone = true;
+      continue;
+    }
+    // After the handle only spaces and tags are skipped: a > or - there belongs to the words.
+    const lead = rest.match(handleDone ? /^\s+/ : LINE_START);
+    if (lead) start += lead[0].length;
+    else if (isTag(rest[0])) start += 1;
+    else break;
+  }
+  let end = masked.length;
+  while (end > start && (/\s/.test(masked[end - 1]) || isTag(masked[end - 1]))) end -= 1;
+  return [masked.slice(0, start), masked.slice(start, end), masked.slice(end)];
+}
+
 /** Applies one quirk to one line, keeping formatting and the chat handle as they were. */
 function quirkLine(line, quirk) {
   if (!line.trim()) return line;
@@ -117,11 +154,10 @@ function quirkLine(line, quirk) {
     kept.push(part);
     return String.fromCharCode(PLACEHOLDER_BASE + kept.length - 1);
   };
-  let masked = line.replace(PROTECTED, hide);
-  if (quirk.keepHandle !== false) {
-    masked = masked.replace(HANDLE, (all, start, handle) => start + hide(handle));
-  }
-  const changed = String(quirk.quirk(masked));
+  const masked = line.replace(PROTECTED, hide);
+  const [before, words, after] = splitLine(masked, kept, quirk.keepHandle !== false);
+  if (!words) return line;
+  const changed = before + escapeAsterisks(String(quirk.quirk(words))) + after;
   const found = changed.match(PLACEHOLDER) || [];
   if (found.length !== kept.length) {
     throw new Error(`"${quirk.name}" removed or doubled some formatting; nothing was changed.`);

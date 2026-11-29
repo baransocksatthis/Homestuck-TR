@@ -63,6 +63,33 @@ module.exports = [
   },
 
   {
+    name: "Sollux Captor",
+    description: "Küçük harf, double ii, ",
+    search: "sollux captor",
+    quirk(line) {
+      return swap(line, { i: "ii", I: "İİ", s: "2", S: "2"});
+    }
+  },
+
+  {
+    name: "Karkat Vantas",
+    description: "Büyük harf",
+    search: "karkat vantas",
+    quirk(line) {
+      return upper(line);
+    }
+  },
+
+  {
+    name: "Nepeta Leijon",
+    description: "Başta \":33 <\"",
+    search: "nepeta leijon",
+    quirk(line) {
+      return ":33 < " + line;
+    }
+  },
+
+  {
     name: "Alternating caps",
     description: "Harfler sırayla küçük ve büyük olur: mErHaBa",
     search: "büyük küçük harf alternating sırayla",
