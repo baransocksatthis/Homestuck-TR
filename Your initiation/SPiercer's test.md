@@ -1,6 +1,6 @@
 bla bla bla
 b
-vro shut vvup
-hey bra xxd
+cg: vro shut vvup
+TC: hey bra xxd
 ksksksks
 CG: BLA BLA

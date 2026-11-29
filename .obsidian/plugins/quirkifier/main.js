@@ -363,7 +363,7 @@ class Quirkifier extends obsidian.Plugin {
     new QuirkPicker(this, editor, quirks, preview.length > 120 ? preview.slice(0, 120) + "…" : preview).open();
   }
 
-  /** Quirks every selected line by the chumhandle it starts with. Without a selection: the cursor's line. */
+  /** Quirks every line by the chumhandle it starts with: the selected lines, or the entire file. */
   async quirkifyConversation(editor) {
     let quirks;
     try {
@@ -372,11 +372,15 @@ class Quirkifier extends obsidian.Plugin {
       new obsidian.Notice(e.message, 10000);
       return;
     }
-    // Whole lines, even if the selection starts or ends in the middle of one.
-    const first = editor.getCursor("from").line;
-    const lastPos = editor.getCursor("to");
-    // A selection that ends at the very start of a line doesn't include that line.
-    const last = lastPos.line > first && lastPos.ch === 0 ? lastPos.line - 1 : lastPos.line;
+    let first = 0;
+    let last = editor.lastLine();
+    if (editor.getSelection()) {
+      // Whole lines, even if the selection starts or ends in the middle of one.
+      first = editor.getCursor("from").line;
+      const end = editor.getCursor("to");
+      // A selection that ends at the very start of a line doesn't include that line.
+      last = end.line > first && end.ch === 0 ? end.line - 1 : end.line;
+    }
     const from = { line: first, ch: 0 };
     const to = { line: last, ch: editor.getLine(last).length };
     const text = editor.getRange(from, to);
@@ -384,7 +388,7 @@ class Quirkifier extends obsidian.Plugin {
     const found = quirksInText(text, quirks);
     const handles = Object.keys(found);
     if (!handles.length) {
-      new obsidian.Notice("Seçimde quirk'i olan bir chumhandle yok (ör. CG:).");
+      new obsidian.Notice("Quirk'i olan bir chumhandle bulunamadı (ör. CG:).");
       return;
     }
 
@@ -416,11 +420,17 @@ class Quirkifier extends obsidian.Plugin {
         new obsidian.Notice("Metin bu sırada değişti; hiçbir şey yapılmadı. Tekrar dene.");
         return;
       }
-      const result = quirkConversation(text, chosen);
-      if (result !== text) editor.replaceRange(result, from, to);
       const before = text.split("\n");
-      const changed = result.split("\n").filter((l, i) => l !== before[i]).length;
-      new obsidian.Notice(`${changed} satır değişti (${Object.keys(chosen).join(", ")}).`);
+      const after = quirkConversation(text, chosen).split("\n");
+      // Only the lines that differ are replaced, all in one undo step, so the cursor stays where it was.
+      const changes = [];
+      before.forEach((old, i) => {
+        if (after[i] === old) return;
+        const line = from.line + i;
+        changes.push({ from: { line, ch: 0 }, to: { line, ch: old.length }, text: after[i] });
+      });
+      if (changes.length) editor.transaction({ changes });
+      new obsidian.Notice(`${changes.length} satır değişti (${Object.keys(chosen).join(", ")}).`);
     } catch (e) {
       new obsidian.Notice(`Quirk uygulanamadı: ${e.message}`, 10000);
     }
