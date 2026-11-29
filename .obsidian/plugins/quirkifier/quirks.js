@@ -86,7 +86,7 @@ module.exports = [
   {
     name: "Tavros Nitram",
     handle: "AT",
-    description: "Büyük harf ters, '.' = ','",
+    description: "Capitilization ters, '.' = ','",
     search: "tavros nitram",
     quirk(line) {
       // Flipping a flipped line would turn it back to normal, so it is left as it is.
@@ -98,10 +98,11 @@ module.exports = [
   {
     name: "Sollux Captor",
     handle: "TA",
-    description: "Küçük harf, double ii, ",
+    description: "double ii, ",
     search: "sollux captor",
     quirk(line) {
-      return swap(doubleOnce(lower(line), "i"), { s: "2" });
+      const text = doubleOnce(doubleOnce(line, "i"), "İ");
+      return swap(text, { s: "2", S: "2" });
     }
   },
 
