@@ -9,6 +9,8 @@
  *   name         what the menu shows. Must be different for every quirk.
  *   description  (optional) one line under the name in the menu.
  *   search       (optional) extra words that find it when typed in the menu, e.g. "gc latula".
+ *   handle       (optional) the chumhandle, e.g. "CG". "Quirkify conversation" uses it to find the
+ *                lines this quirk belongs to. If two quirks have the same handle, it asks which one.
  *   keepHandle   (optional) leave out to keep the chat handle (GC:, CG:, ...) untouched.
  *                Set to false if the quirk should change the handle too.
  *   quirk(line)  gets ONE line of text and returns the changed line.
@@ -42,10 +44,38 @@
  * Normal JavaScript works too, e.g. line.replace(/ben/g, "b3n") or line.split(" ").
  */
 
+/* ---------- checks that make a quirk safe to run twice ---------- */
+
+// Doubles a letter, unless it is already doubled: doubleOnce("vay vvay", "v") → "vvay vvay".
+// Capitals and small letters are separate: "v" doesn't touch "V".
+function doubleOnce(text, letter) {
+  const chars = Array.from(text);
+  return chars
+    .map((ch, i) => {
+      const alreadyDoubled = chars[i - 1] === letter || chars[i + 1] === letter;
+      return ch === letter && !alreadyDoubled ? letter + letter : ch;
+    })
+    .join("");
+}
+
+// True if the line already looks like "mERHABA, BEN tAVROS": more capitals than small letters.
+// When they are equal ("hA" or "Ha"), it counts as flipped if the first letter is small.
+function looksFlipped(line) {
+  const letters = Array.from(line).filter((ch) => isLetter(ch));
+  const isCapital = (ch) => ch === upper(ch);
+  const capitals = letters.filter(isCapital).length;
+  const smalls = letters.length - capitals;
+  if (capitals === smalls) return letters.length > 0 && !isCapital(letters[0]);
+  return capitals > smalls;
+}
+
+/* ---------- the quirks ---------- */
+
 module.exports = [
 
   {
     name: "Aradia Megido",
+    handle: "AA",
     description: "Küçük harf, 'o,ö' = '0'",
     search: "aradia megido",
     quirk(line) {
@@ -55,24 +85,29 @@ module.exports = [
 
   {
     name: "Tavros Nitram",
+    handle: "AT",
     description: "Büyük harf ters, '.' = ','",
     search: "tavros nitram",
     quirk(line) {
-      return swap(eachLetter(line, (ch,n) => (ch == upper(ch) ? lower(ch) : upper(ch))), { ".": "," });
+      // Flipping a flipped line would turn it back to normal, so it is left as it is.
+      const flipped = looksFlipped(line) ? line : eachLetter(line, (ch) => (ch == upper(ch) ? lower(ch) : upper(ch)));
+      return swap(flipped, { ".": "," });
     }
   },
 
   {
     name: "Sollux Captor",
+    handle: "TA",
     description: "Küçük harf, double ii, ",
     search: "sollux captor",
     quirk(line) {
-      return swap(line, { i: "ii", I: "İİ", s: "2", S: "2"});
+      return swap(doubleOnce(lower(line), "i"), { s: "2" });
     }
   },
 
   {
     name: "Karkat Vantas",
+    handle: "CG",
     description: "Büyük harf",
     search: "karkat vantas",
     quirk(line) {
@@ -82,29 +117,123 @@ module.exports = [
 
   {
     name: "Nepeta Leijon",
+    handle: "AC",
     description: "Başta \":33 <\"",
     search: "nepeta leijon",
     quirk(line) {
+      if (/^:33 (<|[\ue000-\uf8ff])/.test(line)) return line;
       return ":33 < " + line;
     }
   },
 
   {
-    name: "Alternating caps",
-    description: "Harfler sırayla küçük ve büyük olur: mErHaBa",
-    search: "büyük küçük harf alternating sırayla",
+    name: "Kanaya Maryam",
+    handle: "GA",
+    description: "cmon bro",
+    search: "kanaya maryam",
     quirk(line) {
-      // n is 0 for the first letter, 1 for the second... Even ones small, odd ones capital.
-      return eachLetter(line, (ch, n) => (n % 2 === 0 ? lower(ch) : upper(ch)));
-    },
+      return line;
+    }
   },
 
   {
-    name: "A → 4",
-    description: "Her A ve a, 4 olur: K4RK4T",
-    search: "4 a terezi",
+    name: "Terezi Pyrope",
+    handle: "GC",
+    description: "Büyük harf, 'E' = '3', 'A' = '4', 'I' = '1', 'İ' = '1'",
+    search: "terezi pyrope",
     quirk(line) {
-      return swap(line, { A: "4", a: "4" });
-    },
+      return swap(upper(line), { E: "3", A: "4", I: "1", İ: "1" });
+    }
   },
+
+  {
+    name: "Vriska Serket",
+    handle: "AG",
+    description: "b = 8, 8 extravaganza ::::)",
+    search: "vriska serket ag 8",
+    quirk(line) {
+      const target = (run, size) => Math.ceil(run.length / size) * size;
+
+      // A face's mouth right after the eyes: ) ( ] [ and so on, or a letter like D or P on its own.
+      const mouth = /^-?(?:[)(\]\[}{|\/\\<>]|[DPpOoCc03](?![\p{L}\p{N}]))/u;
+
+      // Eyes. A single colon is only changed when a mouth follows: "Not: evet" stays, ":)" becomes "::::)".
+      const colons = (run, offset, all) => {
+        const face = mouth.test(all.slice(offset + run.length));
+        if (run.length === 1 && !face) return run;
+        if (!face && !run.includes(":")) return run[0].repeat(target(run, 8)); // only semicolons
+        return ":".repeat(target(run, 4) - run.length) + run; // ";)" becomes ":::;)"
+      };
+
+      const text = line
+        .replace(/…/g, "...") // the one-character ellipsis some keyboards type
+        .replace(/[:;]+/g, colons)
+        // The same mark twice or more. * _ \ and # are left out because they are formatting.
+        .replace(/([^\P{P}:;*_\\#])\1+/gu, (run, mark) => mark.repeat(target(run, 8)));
+
+      return swap(text, { b: "8", B: "8" });
+    }
+  },
+
+  {
+    name: "Equius Zahhak",
+    handle: "CT",
+    description: "D -->, 'ks' = '%'",
+    search: "equius zahhak",
+    quirk(line) {
+      const text = line.replace(/ks/gi, "%");
+      if (/^D --(>|[\ue000-\uf8ff])/.test(text)) return text;
+      return "D --> " + text;
+    }
+  },
+
+  {
+    name: "Gamzee Makara Pre-Sgrub",
+    handle: "TC",
+    description: "Büyük Küçük",
+    search: "gamzee makara (Pre-Sgrub)",
+    quirk(line) {
+      return eachLetter(line, (ch, n) => (n % 2 === 0 ? upper(ch) : lower(ch)));
+    }
+  },
+
+  {
+    name: "Gamzee Makara Post-Sgrub",
+    handle: "TC",
+    description: "Büyük Küçük, boşluk ve noktalama da sayılır",
+    search: "gamzee makara (Post-Sgrub)",
+    quirk(line) {
+      // Like Pre-Sgrub, but spaces, punctuation and numbers count too.
+      let n = 0;
+      return Array.from(line)
+        .map((ch, i, all) => {
+          if (ch === "\\" && all[i + 1] === "*") return ch; // the \ in \* isn't visible, so it doesn't count
+          return n++ % 2 === 0 ? upper(ch) : lower(ch);
+        })
+        .join("");
+    }
+  },
+
+  {
+    name: "Eridan Ampora",
+    handle: "CA",
+    description: "'v' = 'vv'",
+    search: "eridan ampora",
+    quirk(line) {
+      return doubleOnce(doubleOnce(line, "v"), "V");
+    }
+  },
+
+  {
+    name: "Feferi Peixes",
+    handle: "CC",
+    description: "'h' = ')(', 'E' = '-E'",
+    search: "feferi peixes",
+    quirk(line) {
+      // Take away the dashes that are already there first, so "-E" doesn't become "--E".
+      const plain = line.replaceAll("-E", "E");
+      return swap(plain, { h: ")(", H: ")(", E: "-E" });
+    }
+  }
+
 ];
