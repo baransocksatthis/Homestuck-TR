@@ -14,6 +14,9 @@
  *   keepHandle   (optional) leave out to keep the chat handle (GC:, CG:, ...) untouched.
  *                Set to false if the quirk should change the handle too.
  *   quirk(line)  gets ONE line of text and returns the changed line.
+ *                It can also be quirk(line, count = 0): count is how many lines this character
+ *                had before this one in the file. Only "Quirkify conversation" counts; it is
+ *                always 0 for "Quirkify selection".
  *
  * You don't need to worry about color tags, &lt; codes, [[links]] or the chat handle: they are
  * hidden from quirk(line), so it only ever sees the words. Don't remove the odd invisible
@@ -193,8 +196,9 @@ module.exports = [
     handle: "TC",
     description: "Büyük Küçük",
     search: "gamzee makara (Pre-Sgrub)",
-    quirk(line) {
-      return eachLetter(line, (ch, n) => (n % 2 === 0 ? upper(ch) : lower(ch)));
+    quirk(line, count = 0) {
+      // His 1st line starts with a capital, his 2nd with a small letter, and so on.
+      return eachLetter(line, (ch, n) => ((n + count) % 2 === 0 ? upper(ch) : lower(ch)));
     }
   },
 
@@ -203,9 +207,9 @@ module.exports = [
     handle: "TC",
     description: "Büyük Küçük, boşluk ve noktalama da sayılır",
     search: "gamzee makara (Post-Sgrub)",
-    quirk(line) {
+    quirk(line, count = 0) {
       // Like Pre-Sgrub, but spaces, punctuation and numbers count too.
-      let n = 0;
+      let n = count;
       return Array.from(line)
         .map((ch, i, all) => {
           if (ch === "\\" && all[i + 1] === "*") return ch; // the \ in \* isn't visible, so it doesn't count

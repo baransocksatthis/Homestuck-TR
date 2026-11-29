@@ -162,10 +162,11 @@ function maskLine(line) {
   return [masked, kept];
 }
 
-/** The chat handle a line starts with ("CG"), or null. */
+/** The chat handle a line starts with ("CG"), or null. A handle with nothing after it doesn't count. */
 function lineHandle(line) {
   const [masked, kept] = maskLine(line);
-  return splitLine(masked, kept, true)[3];
+  const [, words, , handle] = splitLine(masked, kept, true);
+  return words ? handle : null;
 }
 
 /** Every quirk that could be meant by the handles in text: { TC: [pre, post], CG: [karkat] }. */
@@ -180,24 +181,40 @@ function quirksInText(text, quirks) {
   return found;
 }
 
-/** Applies to every line the quirk chosen for its handle, e.g. { CG: karkat }. Other lines stay as they are. */
-function quirkConversation(text, chosen) {
+/**
+ * Applies to every line the quirk chosen for its handle, e.g. { CG: karkat }. Other lines stay as they are.
+ * Each handle's lines are counted from the top of the file, and the quirk gets that count (0, 1, 2, ...).
+ * above is the part of the file before text: its lines are counted but not changed.
+ */
+function quirkConversation(text, chosen, above = "") {
+  const counts = {};
+  const nextCount = (handle) => {
+    const count = counts[handle] || 0;
+    counts[handle] = count + 1;
+    return count;
+  };
+  for (const line of above.split("\n")) {
+    const handle = lineHandle(line);
+    if (handle) nextCount(handle);
+  }
   return text
     .split("\n")
     .map((line) => {
       const handle = lineHandle(line);
-      return handle && chosen[handle] ? quirkLine(line, chosen[handle]) : line;
+      if (!handle) return line;
+      const count = nextCount(handle);
+      return chosen[handle] ? quirkLine(line, chosen[handle], count) : line;
     })
     .join("\n");
 }
 
 /** Applies one quirk to one line, keeping formatting and the chat handle as they were. */
-function quirkLine(line, quirk) {
+function quirkLine(line, quirk, count = 0) {
   if (!line.trim()) return line;
   const [masked, kept] = maskLine(line);
   const [before, words, after] = splitLine(masked, kept, quirk.keepHandle !== false);
   if (!words) return line;
-  const changed = before + escapeAsterisks(String(quirk.quirk(words))) + after;
+  const changed = before + escapeAsterisks(String(quirk.quirk(words, count))) + after;
   const found = changed.match(PLACEHOLDER) || [];
   if (found.length !== kept.length) {
     throw new Error(`"${quirk.name}" removed or doubled some formatting; nothing was changed.`);
@@ -422,7 +439,8 @@ class Quirkifier extends obsidian.Plugin {
         return;
       }
       const before = text.split("\n");
-      const after = quirkConversation(text, chosen).split("\n");
+      const above = editor.getRange({ line: 0, ch: 0 }, from);
+      const after = quirkConversation(text, chosen, above).split("\n");
       // Only the lines that differ are replaced, all in one undo step, so the cursor stays where it was.
       const changes = [];
       before.forEach((old, i) => {
