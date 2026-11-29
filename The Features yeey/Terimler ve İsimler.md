@@ -3,14 +3,6 @@
 
 "mid" yaz -> öneri gelicek -> wow midnight crew'ı geceyarısı çetesi diye çevirmişler :O -> entera bas ve kendi doldursun
 
-İstersen kendin dene:
-buraya yazabilirsin (veya istediğin yere, the world is your oyster)
-"
-
-
-
-"
-
 Daha teknik kısım:
 aradığın kelime listede yok mu? fear not!
 

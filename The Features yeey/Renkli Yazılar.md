@@ -12,10 +12,13 @@ Bir menü çıkacak orada bulabildiğim bütün karakter renkleri var. Search ba
 
 Daha teknik kısım:
 
-Eğer farklı renk istiyorsanız kendi elinizle istediğiniz renge çevirebilirsiniz hex code veya rgb kullanarak. #000000 rgb(0,0,0) (siyah), #ffffff rgb(256,256,256) (beyaz)
+Eğer farklı renk istiyorsanız kendi elinizle istediğiniz renge çevirebilirsiniz hex code veya rgb kullanarak. 
+- #000000 rgb(0,0,0) (siyah)
+- #ffffff rgb(256,256,256) (beyaz)
 
-(yazarken '\\'leri kullanmayın)
+<span style="font-size: 0.8em;">(yazarken '\'leri kullanmayın)</span>
 \<span style="color:#ff0000">kırmızı\</span>
 
-Eğer bundan sonra sık kullanılacak bir rengin eksik olduğunu fark ettiyseniz ya SPiercer'a yazın ya da kendiniz ekleyin! Renk kodları file'ı bu listenin oluşturulduğu yer oraya bir ekleme yaparsanız otomatik bir şekilde listeye eklenecektir ve gelecekte başkaları da eklediğiniz renkleri kullanabilir. 
+- Bir sohbet çevirirken renklendirme yapmanıza gerek yok ve hatta yapmasanız daha iyi. Fırat çeviriyi kontrol ederken sorunlar yaşabiliyor. Sohbetler dışında kullanılan yerlerde kullanmanız daha mantıklı.
+- Eğer bundan sonra sık kullanılacak bir rengin eksik olduğunu fark ettiyseniz ya SPiercer'a yazın ya da kendiniz ekleyin! Renk kodları file'ı bu listenin oluşturulduğu yer oraya bir ekleme yaparsanız otomatik bir şekilde listeye eklenecektir ve gelecekte başkaları da eklediğiniz renkleri kullanabilir. 
 (listeye eklerken hex code kullanmanız lazım)
