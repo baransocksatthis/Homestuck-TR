@@ -7,7 +7,9 @@ EvEt, Şu AnDa YaZdIğIm ŞeYi Bu HaLe GeTiRmEm BeŞ sAnİyEmİ aLdI vE sİzİn 
 2. CTRL+J tuşlarına basın
 3. Listede istediğiniz karakteri seçin
 
-Eğer daha otomatik bir şey arıyorsanız 
-
-Ctrl+Shift+J tuşlarına bastığınızda bütün sayfayı chumhandlelara göre quirkifylar
+**Bütün sayfa için:**
+--
+1. CTRL+Shift+J tuşlarına basın
+2. Bütün sayfa karakterlerin chumhandle'ları yada isimlerine göre quirkifylanır
+- Gamzee'nin çevirileri için bu seçenek her konuşmaya başladığında doğru şekilde başlaması için önemli
 
