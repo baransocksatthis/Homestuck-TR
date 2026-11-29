@@ -130,7 +130,7 @@ module.exports = [
   {
     name: "Kanaya Maryam",
     handle: "GA",
-    description: "cmon bro",
+    description: "Capitilize each word",
     search: "kanaya maryam",
     quirk(line) {
       return eachLetter(line, (ch, n, w) => (w === 0 ? upper(ch) : ch));

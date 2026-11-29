@@ -5,4 +5,4 @@ TC: hey bra xxd
 ksksksks
 CG: BLA BLA
 
-GA: Kırmızı tebeşirin EN LEZZETLİ TEBEŞİRİN o kadar. Tadına doymak bilmiyorsun. Tadı daha güzel bir 
+GA: Kırmızı Tebeşirin EN LEZZETLİ TEBEŞİRİN O Kadar. Tadına Doymak Bilmiyorsun. Tadı Daha Güzel Bir 
