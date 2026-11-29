@@ -1,8 +1,11 @@
 EvEt, Şu AnDa YaZdIğIm ŞeYi Bu HaLe GeTiRmEm BeŞ sAnİyEmİ aLdI vE sİzİn De BeŞ... tAmAm BeLkİ aLtIyLa YeDi SaNiYeNiZi AlAbİlİr.
 
-Ctrl+J tuşlarına bir alanı seçip basarsanız seçtiğiniz yeri otomatik bir şekilde quirkifylar
 
-Listede istediğiniz karakteri seçebilirsiniz
+**Tek istediğiniz yerler için:**
+--
+1. Quirkifiylamak istediğiniz yeri seçin.
+2. CTRL+J tuşlarına basın
+3. Listede istediğiniz karakteri seçin
 
 Eğer daha otomatik bir şey arıyorsanız 
 

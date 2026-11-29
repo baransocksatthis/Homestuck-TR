@@ -4,48 +4,48 @@
 
 terminallyCapricious [TC] carcinoGeneticist [CG]'yi trollemeye başladı.
 
-TC: nE hAbEeEeEr eN iYi BrOkArDeŞiM?
+TC: Ne HaBeEeEeR eN iYi BrOkArDeŞiM?
 CG: HAY MUAZZAM YÜCE APIŞ ARASI TAHRİŞİ ADINA NE İSTİYORSUN AMINA KOYAYIM.
-TC: TeK bİr ŞeY iStEmİyOrUm AnAsInI sAtIyıM yA kAnKa.
-TC: sAdEcE eN iYi aNaSıNı SiKtİğİmİn KaNkAsInI bİR kOnTrOl EdİyOr OlMaK dIşInDa LaN.
+TC: tEk BiR şEy İsTeMiYoRuM aNaSıNı SaTıYıM yA kAnKa.
+TC: SaDeCe En İyİ aNaSıNı SiKtİğİmİn KaNkAsInI bİr KoNtRoL eDiYoR oLmAk DıŞıNdA lAn.
 CG: YAZI YAZMA ŞEKLİNE GERÇEKTEN KATLANAMIYORUM, BENİ O KADAR RAHATSIZ EDİYOR Kİ, SANA BUNU HİÇ SÖYLEMİŞ MİYDİM?
-TC: AşAğI yUkArI hEr KoNuŞmAmIzDa SöYlÜyOrSuN eVeT yA.
-TC: ama şey, zorunda değilim...
-TC: şeyyy bak?
-TC: ama abi bu hiç doğal falan gelmiyor anasını sikiyim ya.
-TC: KaLbİn Ne HiSsEdİyOrSa gÜvEnİp OnA gÖrE gİtMeN lAzIm HaYaTtA, aNlArSıN yA?
+TC: aŞaĞı YuKaRı HeR kOnUşMaMıZdA sÖyLüYoRsUn EvEt Ya.
+TC: AmA şEy, ZoRuNdA dEğİlİm...
+TC: şEyYy BaK?
+TC: AmA aBi Bu HiÇ dOğAl FaLaN gElMiYoR aNaSıNı SiKiYiM yA.
+TC: kAlBiN nE hİsSeDiYoRsA gÜvEnİp OnA gÖrE gİtMeN lAzIm HaYaTtA, aNlArSıN yA?
 TC: En İyİ aRkAdAşIm.
 CG: BU KADAR KÖTÜ BİR EN İYİ ARKADAŞI HAKETMEK İÇİN NASIL BOKTAN BİR ŞEY YAPTIM ACABA.
 CG: YA DA NASIL BOKTAN BİR ŞEY YAPACAĞIM DA ONUN İÇİN ERKENDEN CEZALANDIRILIYORUM.
 CG: BELKİ DE GELMİŞ GEÇMİŞ EN REZALET ŞEREFSİZİN ÖNCÜSÜYÜMDÜR VE DAHA FARKINDA BİLE DEĞİLİMDİR, AMA AL BAK, SENİN DOSTLUĞUN İBRETLİK SANIRIM.
-TC: ÇoK gÜzEl BiR şEy...
-TC: bU aRkAdAşLıK dEnİlEn TrOlL hAsTaLıĞı.
+TC: çOk GüZeL bİr ŞeY...
+TC: Bu ArKaDaŞlIk DeNiLeN tRoLl HaStAlIğI.
 CG: ARKADAŞLIK BİR HASTALIK DEĞİL SENİ BOKSÜNGERLİ.
 CG: DAHA ÇOK BÖYLE...
 CG: BİR HATA GİBİ.
 CG: DOĞANIN BÜYÜK BİR ŞAKASI.
-TC: BiR mUcİzE.
+TC: bİr MuCiZe.
 CG: HAYIR HAYIR, OLMAZ.
 CG: YİNE MUCİZELER DİYE BAŞLAMA SAKIN.
-TC: aGa NeReYe BaKaRsAm BaKaYıM...
-TC: BöYlE tEk GöRdÜğÜm MuCiZeLeR aNaSıNı SiKeYiM.
-TC: o KaDaR rUhSaL kİ, tÜm Bu MuCiZeLeR fAlAn BöYlE.
-TC: BaK mEsElA şU kOdUmUn FaYgO şİşEsİnİn MeMe GiBi KaPaĞıNı AçTıM oNa Ne DeMeLi.
-TC: vE bÖyLe BiR tIsLaMaLaR fAlAn YaPıYoR hEp.
-TC: TıSlIyOr AmInA kOyAyIm Be AgA, kİm GiDiP oNa ÖyLe YaPmAsInI sÖyLeDi Ki BöYlE?
-TC: nAsIl YaPsIn ÖyLe iŞi, DeLiLiK bU.
-TC: MuCiZe İşTe.
+TC: AgA nErEyE bAkArSaM bAkAyIm...
+TC: bÖyLe TeK gÖrDüĞüM mUcİzElEr AnAsInI sİkEyİm.
+TC: O kAdAr RuHsAl Ki, TüM bU mUcİzElEr FaLaN bÖyLe.
+TC: bAk MeSeLa Şu KoDuMuN fAyGo ŞiŞeSiNiN mEmE gİbİ kApAğInI aÇtIm OnA nE dEmElİ.
+TC: Ve BöYlE bİr TıSlAmAlAr FaLaN yApIyOr HeP.
+TC: tIsLıYoR aMıNa KoYaYıM bE aGa, KiM gİdİp OnA öYlE yApMaSıNı SöYlEdİ kİ bÖyLe?
+TC: NaSıL yApSıN öYlE iŞi, DeLiLiK bU.
+TC: mUcİzE iŞtE.
 CG: KARBONAT O SENİ CAHİL PİSLİK.
 CG: TÜM GÜN O GARİP İLAÇLI SIVIYI HÖPÜRDETİP BOYNUZLARINI OKŞAYACAĞINA BİR KERE DE AKADEMİK BİLGİ TÜKETMEYİ DENESENE.
-TC: hAyIr HaYıR aGa, BilMeK iStEmİyOrUm, SöYlEmE bİlE bAnA.
-TC: BiR bOkLaRı BiLmEk SaDeCe BiR aMıNa KoDuĞuMuN hIrSıZı GiBi mUcİzElErİmDeN bÜyÜyÜ çAlIyOr BöYlE aMıNa KoYaYıM.
-TC: vE bU hİç HoŞ dEğİl.
+TC: HaYıR hAyIr AgA, bİlMeK iStEmİyOrUm, SöYlEmE bİlE bAnA.
+TC: bİr BoKlArI bİlMeK sAdEcE bİr AmInA kOdUğUmUn HıRsIzI gİbİ mUcİzElErİmDeN bÜyÜyÜ çAlIyOr BöYlE aMıNa KoYaYıM.
+TC: Ve Bu HiÇ hOş DeĞiL.
 CG: BURADAKİ TEK MUCİZE O İĞRENÇ BALÇIĞI SEVİYOR OLMAN, O ŞEYİ NEREDEN BULUYORSUN Kİ ZATEN.
 CG: BAŞKA BİR MUCİZE DE BİR EMBESİL GİBİ GİYİNMEN VE RESMEN HAYATIM BOYUNCA TANIDIĞIM EN GERİZEKALI ŞEREFSİZ OLMAN.
 CG: ASLINDA HAKLISIN, HER YERDE MUCİZELER VAR, NE APTALMIŞIM.
-TC: BaK iŞtE aGa, SaNa DiYoRuM rEsMeN yA.
-TC: mUcİzElEr.
-TC: ŞeY mEsElA, bAk, BiLgİsAyArLaR, tAmAm Mı?
+TC: bAk İşTe AgA, sAnA dİyOrUm ReSmEn Ya.
+TC: MuCiZeLeR.
+TC: şEy MeSeLa, BaK, bİlGiSaYaRlAr, TaMaM mI?
 TC. nOlUyOr AmInA kOyAyIm?
 TC: MuCiZeLeR oLuYoR iŞtE.
 CG: SİKTİR GİT.
@@ -54,32 +54,32 @@ TC: nEySe, SeNiN kEnDiNe Ne OlDu, CiDdİyİm BaK.
 TC: BöYlE bÜyÜk BiR oLaYlAr DöNmÜyOr MuYdU?
 CG: NE?
 TC: bÜyÜk BiR şEyLeR dÖnDüĞüNü DuYdUm BöYlE.
-TC: GeL BöYlE aNlAtIyOr Ol BaNa BöYlE nElEr OlUyOr BuRaLaRdA şİmDi AmInA kOyAyIm BöYlE.
+TC: GeL bÖyLe AnLaTıYoR oL bAnA bÖyLe NeLeR oLuYoR bUrAlArDa ŞiMdİ aMıNa KoYaYıM bÖyLe.
 CG: BÖYLE DEMEYİ KES. TA'NIN ŞEYİNDEN Mİ BAHSEDİYORSUN?
-TC: aYnEn!! AyNeN aMıNa KoYaYıM bE aGa, ÇoK GiZeMlİ.
-TC: HaYaTıN bİzİm İçİn HaZıRlAdIğI tÜm Bu AmInA kOdUmUn GiZeMlErİ hİç BeNi EtKiLeMeYi AsLa BırAkIyOr OlMaYaCaK bE yA.
+TC: aYnEn!! AyNeN aMıNa KoYaYıM bE aGa, ÇoK gİzEmLi.
+TC: HaYaTıN bİzİm İçİn HaZıRlAdIğI tÜm Bu AmInA kOdUmUn GiZeMlErİ hİç BeNi EtKiLeMeYi AsLa BıRaKıYoR oLmAyAcAk Be Ya.
 CG: OOOOOOF.
 CG: NEYSE, ONUN OLAYI NE BİLMİYORUM.
 CG: BELKİ BUGÜN ONUNLA BU KONUYU KONUŞURUM, BELKİ KONUŞMAM.
 CG: MUHTEMELEN O EN SONUNDA HİÇBİR İŞE YARAMAYAN VE TAMAMEN ZAMANIMI BOŞA HARCAYAN PROJELERİNDEN BİRİ DAHA.
 TC. eVeT bElKi AmA o SeNiN eN iYi KaNkAn O YüZdEn SoRuN yOk YaHu.
-TC: NeYsE aGa bU bAnA çOk BüYüK bİr OlAy GiBi gElDi AnAsInI SikEyiM.
-TC: aAaUuUhHh...
+TC: nEySe AgA bU bAnA çOk BüYüK bİr OlAy GiBi GeLdİ aNaSıNı SiKeYiM.
+TC: AaAuUuHhH...
 CG: NE OLDU.
-TC: Ay KaNkA bOşVeR, aZ ÖnCe bİ kEnDiMi KoRkUtTuM gİbİ oLdUm BiR aNdA bUrADa YaHu.
-TC: bU cEnAbEt KorNaLaR yÜzÜnDeN hEp.
+TC: aY kAnKa BoŞvEr, Az ÖnCe Bi KeNdİmİ kOrKuTtUm GiBi OlDuM bİr AnDa BuRaDa YaHu.
+TC: Bu CeNaBeT kOrNaLaR yÜzÜnDeN hEp.
 CG: O ŞEYLERDEN KURTULMAN GEREK.
 CG: SENİ TANIMAYI DAHA DA UTANÇ VERİCİ KILIYORLAR.
 CG: Kİ BUNUN MÜMKÜN OLMASI BİLE BİR MUCİZE ANASINI SATAYIM.
 CG: HANİ, VAY BE, TANRI GERÇEKTEN OLAĞANÜSTÜ BİR ŞEY HAZIRLAMIŞ.
 CG: PARLAK GÖZLÜ OROSPU ÇOCUĞU HEP ADAMI MERAKTA BIRAKIYOR, DEĞİL Mİ?
-TC: aGa, KorNaLaRıMı İyİcE bİr SıKmAk İsTeDiĞiNi SeN dE bİlİyOrSuN. :o)
+TC: aGa, KoRnAlArImI iYiCe BiR sIkMaK iStEdİğİnİ sEn De BiLiYoRsUn. :O)
 CG: ASLINDA TÜM BU MUCİZELERE SON NOKTAYI KOYACAK MUCİZE NE OLURDU BİLİYOR MUSUN?
 CG: HAYATIM BOYUNCA SENDEN DAHA FAZLA TİKSİNDİĞİM BİR HERİFLE TANIŞMAM.
 CG: ÖYLE OLURSA DİNE İMANA GELİRİM AMINA KOYAYIM.
 CG: ÖYLE PARLAK BİR IŞIK GÖRÜRÜM Kİ SAĞA SOLA ÇARPMAYIM DİYE GC'NİN YÜRÜMEME YARDIM ETMESİ GEREKİR.
 CG: SAÇMASALAK PALYAÇO DİNİNE BENİ DE YAZDIR TAMAM MI.
-TC: hAhAhAhA tAmAmDıR aNaSıNı SiKeYiM bE kArDo! [/spoiler]
+TC: HaHaHaHa TaMaMdIr AnAsInI sİkEyİm Be KaRdO! [/sPoİlEr]
 
 **2011 =====>
 
