@@ -54,7 +54,7 @@ const helpers = {
       .join(""),
   /**
    * Runs fn(letter, n, w) on every letter. n counts letters only (0, 1, 2, ...) across the line;
-   * w counts letters inside the current word, so w === 0 means the letter starts a word.
+   * w is the place inside the current word, so w === 0 means the letter starts a word.
    * Numbers and an apostrophe between letters (Karkat'ın) count as part of the word.
    */
   eachLetter: (text, fn) => {
@@ -64,10 +64,11 @@ const helpers = {
     return chars
       .map((ch, i) => {
         if (/\p{L}/u.test(ch)) return fn(ch, n++, w++);
-        const inWord =
-          /\p{N}/u.test(ch) ||
-          (/['’]/.test(ch) && /[\p{L}\p{N}]/u.test(chars[i - 1] || "") && /\p{L}/u.test(chars[i + 1] || ""));
-        if (!inWord) w = 0;
+        const isNumber = /\p{N}/u.test(ch);
+        const isInnerApostrophe =
+          /['’]/.test(ch) && /[\p{L}\p{N}]/u.test(chars[i - 1] || "") && /\p{L}/u.test(chars[i + 1] || "");
+        if (isNumber) w++; // so the n in "2nci" isn't a word start
+        else if (!isInnerApostrophe) w = 0;
         return ch;
       })
       .join("");

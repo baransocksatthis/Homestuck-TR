@@ -133,7 +133,7 @@ module.exports = [
     description: "cmon bro",
     search: "kanaya maryam",
     quirk(line) {
-      return line;
+      return eachLetter(line, (ch, n, w) => (w === 0 ? upper(ch) : ch));
     }
   },
 
