@@ -8,7 +8,10 @@
  *
  * Parts of the text that are formatting, not words, are hidden from the quirk so it can't break them:
  * color tags like <span style="color:#008282">, codes like &lt;, [[links]], %% comments %%,
- * `code`, web addresses, and the chat handle at the start of a line (GC:, CG:, ...).
+ * `code`, web addresses. The chat handle (GC:, CG:, ...) and the color tags around a line are cut off
+ * first, so the start and end of what the quirk gets are the start and end of the words themselves.
+ *
+ * Asterisks are escaped afterwards (* becomes \*), so they show up instead of making text italic.
  */
 const obsidian = require("obsidian");
 
@@ -31,8 +34,9 @@ const PROTECTED = new RegExp(
 );
 const PLACEHOLDER_BASE = 0xe000; // Unicode "private use" characters: never in real text, never letters
 const PLACEHOLDER = /[-]/g;
-// A chat handle at the start of a line, after any quote marks, list bullets or hidden tags.
-const HANDLE = /^((?:\s|>|[-*+]\s|[-])*)([A-Z]{2,3}:\s?)/;
+// What can come before the words: spaces, quote marks, list bullets. (>:] is a face, not a quote mark.)
+const LINE_START = /^(?:\s+|>(?=[\s>]|[A-Z]{2,3}:)|(?:[-*+]|\d+[.)])\s+)/;
+const HANDLE = /^[A-Z]{2,3}:\s?/;
 
 /* ---------- helpers that quirks.js can use ---------- */
 
@@ -50,7 +54,7 @@ const helpers = {
       .join(""),
   /**
    * Runs fn(letter, n, w) on every letter. n counts letters only (0, 1, 2, ...) across the line;
-   * w counts letters inside the current word, so w === 0 means the letter starts a word.
+   * w is the place inside the current word, so w === 0 means the letter starts a word.
    * Numbers and an apostrophe between letters (Karkat'ın) count as part of the word.
    */
   eachLetter: (text, fn) => {
@@ -60,10 +64,11 @@ const helpers = {
     return chars
       .map((ch, i) => {
         if (/\p{L}/u.test(ch)) return fn(ch, n++, w++);
-        const inWord =
-          /\p{N}/u.test(ch) ||
-          (/['’]/.test(ch) && /[\p{L}\p{N}]/u.test(chars[i - 1] || "") && /\p{L}/u.test(chars[i + 1] || ""));
-        if (!inWord) w = 0;
+        const isNumber = /\p{N}/u.test(ch);
+        const isInnerApostrophe =
+          /['’]/.test(ch) && /[\p{L}\p{N}]/u.test(chars[i - 1] || "") && /\p{L}/u.test(chars[i + 1] || "");
+        if (isNumber) w++; // so the n in "2nci" isn't a word start
+        else if (!isInnerApostrophe) w = 0;
         return ch;
       })
       .join("");
@@ -103,25 +108,113 @@ function loadQuirks(code) {
     if (!q || typeof q.name !== "string" || typeof q.quirk !== "function") {
       throw new Error(`Quirk number ${i + 1} needs a name and a quirk(line) function.`);
     }
+    if (q.handle !== undefined && !/^[A-Z]{2,3}$/.test(q.handle)) {
+      throw new Error(`"${q.name}": handle must be 2 or 3 capital letters, like "CG".`);
+    }
   });
   return list;
 }
 
 /* ---------- applying a quirk safely ---------- */
 
-/** Applies one quirk to one line, keeping formatting and the chat handle as they were. */
-function quirkLine(line, quirk) {
-  if (!line.trim()) return line;
+/** Puts a backslash before every * that doesn't have one, so it isn't read as italic or bold. */
+function escapeAsterisks(text) {
+  return text.replace(/(\\*)\*/g, (all, slashes) => (slashes.length % 2 ? all : slashes + "\\*"));
+}
+
+/** Splits a masked line into [what comes before the words, the words, what comes after them, the handle]. */
+function splitLine(masked, kept, keepHandle) {
+  const isTag = (ch) => {
+    const part = kept[ch.charCodeAt(0) - PLACEHOLDER_BASE];
+    return part !== undefined && part.startsWith("<");
+  };
+  let start = 0;
+  let handleDone = false;
+  let handleName = null;
+  while (start < masked.length) {
+    const rest = masked.slice(start);
+    const handle = !handleDone && rest.match(HANDLE);
+    if (handle) {
+      handleName = handle[0].replace(/:\s?$/, "");
+      if (!keepHandle) break;
+      start += handle[0].length;
+      handleDone = true;
+      continue;
+    }
+    // After the handle only spaces and tags are skipped: a > or - there belongs to the words.
+    const lead = rest.match(handleDone ? /^\s+/ : LINE_START);
+    if (lead) start += lead[0].length;
+    else if (isTag(rest[0])) start += 1;
+    else break;
+  }
+  let end = masked.length;
+  while (end > start && (/\s/.test(masked[end - 1]) || isTag(masked[end - 1]))) end -= 1;
+  return [masked.slice(0, start), masked.slice(start, end), masked.slice(end), handleName];
+}
+
+/** Hides formatting behind placeholders: [the masked line, the hidden parts]. */
+function maskLine(line) {
   const kept = [];
-  const hide = (part) => {
+  const masked = line.replace(PROTECTED, (part) => {
     kept.push(part);
     return String.fromCharCode(PLACEHOLDER_BASE + kept.length - 1);
-  };
-  let masked = line.replace(PROTECTED, hide);
-  if (quirk.keepHandle !== false) {
-    masked = masked.replace(HANDLE, (all, start, handle) => start + hide(handle));
+  });
+  return [masked, kept];
+}
+
+/** The chat handle a line starts with ("CG"), or null. A handle with nothing after it doesn't count. */
+function lineHandle(line) {
+  const [masked, kept] = maskLine(line);
+  const [, words, , handle] = splitLine(masked, kept, true);
+  return words ? handle : null;
+}
+
+/** Every quirk that could be meant by the handles in text: { TC: [pre, post], CG: [karkat] }. */
+function quirksInText(text, quirks) {
+  const found = {};
+  for (const line of text.split("\n")) {
+    const handle = lineHandle(line);
+    if (!handle || found[handle]) continue;
+    const matching = quirks.filter((q) => q.handle === handle);
+    if (matching.length) found[handle] = matching;
   }
-  const changed = String(quirk.quirk(masked));
+  return found;
+}
+
+/**
+ * Applies to every line the quirk chosen for its handle, e.g. { CG: karkat }. Other lines stay as they are.
+ * Each handle's lines are counted from the top of the file, and the quirk gets that count (0, 1, 2, ...).
+ * above is the part of the file before text: its lines are counted but not changed.
+ */
+function quirkConversation(text, chosen, above = "") {
+  const counts = {};
+  const nextCount = (handle) => {
+    const count = counts[handle] || 0;
+    counts[handle] = count + 1;
+    return count;
+  };
+  for (const line of above.split("\n")) {
+    const handle = lineHandle(line);
+    if (handle) nextCount(handle);
+  }
+  return text
+    .split("\n")
+    .map((line) => {
+      const handle = lineHandle(line);
+      if (!handle) return line;
+      const count = nextCount(handle);
+      return chosen[handle] ? quirkLine(line, chosen[handle], count) : line;
+    })
+    .join("\n");
+}
+
+/** Applies one quirk to one line, keeping formatting and the chat handle as they were. */
+function quirkLine(line, quirk, count = 0) {
+  if (!line.trim()) return line;
+  const [masked, kept] = maskLine(line);
+  const [before, words, after] = splitLine(masked, kept, quirk.keepHandle !== false);
+  if (!words) return line;
+  const changed = before + escapeAsterisks(String(quirk.quirk(words, count))) + after;
   const found = changed.match(PLACEHOLDER) || [];
   if (found.length !== kept.length) {
     throw new Error(`"${quirk.name}" removed or doubled some formatting; nothing was changed.`);
@@ -152,6 +245,22 @@ function filterQuirks(quirks, recentNames, query) {
 
 /* ---------- the menu ---------- */
 
+/** One row of a menu: the quirk's name, its description, and the preview line in that quirk. */
+function renderQuirk(el, quirk, preview, recent) {
+  el.addClass("quirkifier-row");
+  const top = el.createDiv({ cls: "quirkifier-top" });
+  top.createSpan({ cls: "quirkifier-name", text: quirk.name });
+  if (recent) top.createSpan({ cls: "quirkifier-recent", text: "son kullanılan" });
+  if (quirk.description) el.createDiv({ cls: "quirkifier-desc", text: quirk.description });
+  let example;
+  try {
+    example = quirkLine(preview, quirk);
+  } catch (e) {
+    example = "⚠ " + e.message;
+  }
+  el.createDiv({ cls: "quirkifier-preview", text: example });
+}
+
 class QuirkPicker extends obsidian.SuggestModal {
   constructor(plugin, editor, quirks, preview) {
     super(plugin.app);
@@ -172,19 +281,7 @@ class QuirkPicker extends obsidian.SuggestModal {
   }
 
   renderSuggestion(item, el) {
-    const q = item.quirk;
-    el.addClass("quirkifier-row");
-    const top = el.createDiv({ cls: "quirkifier-top" });
-    top.createSpan({ cls: "quirkifier-name", text: q.name });
-    if (item.recent) top.createSpan({ cls: "quirkifier-recent", text: "son kullanılan" });
-    if (q.description) el.createDiv({ cls: "quirkifier-desc", text: q.description });
-    let example;
-    try {
-      example = quirkLine(this.preview, q);
-    } catch (e) {
-      example = "⚠ " + e.message;
-    }
-    el.createDiv({ cls: "quirkifier-preview", text: example });
+    renderQuirk(el, item.quirk, this.preview, item.recent);
   }
 
   onChooseSuggestion(item) {
@@ -192,10 +289,44 @@ class QuirkPicker extends obsidian.SuggestModal {
   }
 }
 
+/** Asks which quirk to use when several share a handle (Gamzee before or after Sgrub). */
+class HandleQuestion extends obsidian.SuggestModal {
+  constructor(app, handle, quirks, preview, onChoose) {
+    super(app);
+    this.quirks = quirks;
+    this.preview = preview; // the first line with this handle
+    this.onChoose = onChoose;
+    this.setPlaceholder(`${handle}: hangi quirk kullanılsın?`);
+    this.setInstructions([
+      { command: "↑↓", purpose: "seç" },
+      { command: "↵", purpose: "uygula" },
+      { command: "esc", purpose: "vazgeç (hiçbir şey değişmez)" },
+    ]);
+  }
+
+  getSuggestions(query) {
+    const q = query.trim().toLocaleLowerCase("tr");
+    return this.quirks.filter((x) => x.name.toLocaleLowerCase("tr").includes(q));
+  }
+
+  renderSuggestion(quirk, el) {
+    renderQuirk(el, quirk, this.preview, false);
+  }
+
+  onChooseSuggestion(quirk) {
+    this.onChoose(quirk);
+  }
+}
+
 /* ---------- the plugin ---------- */
 
 class Quirkifier extends obsidian.Plugin {
   async onload() {
+    this.addCommand({
+      id: "quirkify-conversation",
+      name: "Quirkify conversation (by chumhandle)",
+      editorCallback: (editor) => this.quirkifyConversation(editor),
+    });
     this.addCommand({
       id: "quirkify",
       name: "Quirkify selection…",
@@ -250,6 +381,80 @@ class Quirkifier extends obsidian.Plugin {
     new QuirkPicker(this, editor, quirks, preview.length > 120 ? preview.slice(0, 120) + "…" : preview).open();
   }
 
+  /** Quirks every line by the chumhandle it starts with: the selected lines, or the entire file. */
+  async quirkifyConversation(editor) {
+    let quirks;
+    try {
+      quirks = await this.readQuirks();
+    } catch (e) {
+      new obsidian.Notice(e.message, 10000);
+      return;
+    }
+    let first = 0;
+    let last = editor.lastLine();
+    if (editor.getSelection()) {
+      // Whole lines, even if the selection starts or ends in the middle of one.
+      first = editor.getCursor("from").line;
+      const end = editor.getCursor("to");
+      // A selection that ends at the very start of a line doesn't include that line.
+      last = end.line > first && end.ch === 0 ? end.line - 1 : end.line;
+    }
+    const from = { line: first, ch: 0 };
+    const to = { line: last, ch: editor.getLine(last).length };
+    const text = editor.getRange(from, to);
+
+    const found = quirksInText(text, quirks);
+    const handles = Object.keys(found);
+    if (!handles.length) {
+      new obsidian.Notice("Quirk'i olan bir chumhandle bulunamadı (ör. CG:).");
+      return;
+    }
+
+    const chosen = {};
+    const questions = [];
+    for (const handle of handles) {
+      if (found[handle].length === 1) chosen[handle] = found[handle][0];
+      else questions.push(handle);
+    }
+    const next = () => {
+      if (!questions.length) {
+        this.applyConversation(editor, from, to, text, chosen);
+        return;
+      }
+      const handle = questions.shift();
+      const preview = text.split("\n").find((l) => lineHandle(l) === handle);
+      new HandleQuestion(this.app, handle, found[handle], preview, (quirk) => {
+        chosen[handle] = quirk;
+        next();
+      }).open();
+    };
+    next();
+  }
+
+  applyConversation(editor, from, to, text, chosen) {
+    try {
+      // A sync may have changed the note while the question was open.
+      if (editor.getRange(from, to) !== text) {
+        new obsidian.Notice("Metin bu sırada değişti; hiçbir şey yapılmadı. Tekrar dene.");
+        return;
+      }
+      const before = text.split("\n");
+      const above = editor.getRange({ line: 0, ch: 0 }, from);
+      const after = quirkConversation(text, chosen, above).split("\n");
+      // Only the lines that differ are replaced, all in one undo step, so the cursor stays where it was.
+      const changes = [];
+      before.forEach((old, i) => {
+        if (after[i] === old) return;
+        const line = from.line + i;
+        changes.push({ from: { line, ch: 0 }, to: { line, ch: old.length }, text: after[i] });
+      });
+      if (changes.length) editor.transaction({ changes });
+      new obsidian.Notice(`${changes.length} satır değişti (${Object.keys(chosen).join(", ")}).`);
+    } catch (e) {
+      new obsidian.Notice(`Quirk uygulanamadı: ${e.message}`, 10000);
+    }
+  }
+
   applyQuirk(editor, quirk) {
     try {
       if (editor.getSelection()) {
@@ -291,4 +496,4 @@ class Quirkifier extends obsidian.Plugin {
 
 module.exports = Quirkifier;
 module.exports.default = Quirkifier;
-module.exports._test = { loadQuirks, quirkLine, quirkText, filterQuirks, helpers };
+module.exports._test = { loadQuirks, quirkLine, quirkText, quirksInText, quirkConversation, filterQuirks, helpers };

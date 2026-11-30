@@ -5,3 +5,7 @@
 %% troll stuff %%
 çimhalkaları,,lawnring
 solar dönüş,,solar sweep
+besikozanı,,recuperacoon
+Tiran Hazretleri,,His Honorable Tyranny
+harmansavurucu,,threshecutioner
+Süvaribiçicileri,,cavalreaper
