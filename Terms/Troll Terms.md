@@ -9,3 +9,4 @@ besikozanı,,recuperacoon
 Tiran Hazretleri,,His Honorable Tyranny
 harmansavurucu,,threshecutioner
 Süvaribiçicileri,,cavalreaper
+Yasa koyucu,,Legislacerator
