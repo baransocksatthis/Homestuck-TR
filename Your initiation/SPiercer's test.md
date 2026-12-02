@@ -1,1 +1,1 @@
-pernalya defteri
+OnE pİeCe İs ReAl
