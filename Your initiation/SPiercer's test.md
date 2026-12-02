@@ -1,1 +1,1 @@
-bru
+pernalya defteri
