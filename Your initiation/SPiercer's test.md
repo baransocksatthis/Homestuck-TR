@@ -1,4 +1,2 @@
 OnE pİeCe İs ReAl
 
-
-
