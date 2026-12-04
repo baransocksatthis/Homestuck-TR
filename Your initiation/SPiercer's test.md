@@ -1,2 +1,5 @@
-OnE pİeCe İs ReAl
+oNE PİECE İS REAL
+
+
+
 

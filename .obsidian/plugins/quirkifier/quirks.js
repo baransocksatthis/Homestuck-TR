@@ -99,7 +99,7 @@ module.exports = [
 
       // The first letter of the line, and the first letter after . , ! ? or …, is small: "tAMAM, eVET".
       // Only spaces, quotes and ( may come in between, so a face like }:D keeps its D.
-      return withCommas.replace(/(^|[.,!?…])([\s"'“‘(]*)(\p{L})/gu, (all, mark, between, letter) => mark + between + lower(letter));
+      return withCommas.replace(/(^|[.,…])([\s"'“‘(]*)(\p{L})/gu, (all, mark, between, letter) => mark + between + lower(letter));
     }
   },
 
