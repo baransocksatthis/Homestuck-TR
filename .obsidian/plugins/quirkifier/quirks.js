@@ -82,7 +82,7 @@ module.exports = [
     description: "Küçük harf, 'o,ö' = '0'",
     search: "aradia megido",
     quirk(line) {
-      return swap(lower(line), { o: "0", ö: "0" });
+      return swap(lower(line), { o: "0" });
     }
   },
 
@@ -94,7 +94,14 @@ module.exports = [
     quirk(line) {
       // Flipping a flipped line would turn it back to normal, so it is left as it is.
       const flipped = looksFlipped(line) ? line : eachLetter(line, (ch) => (ch == upper(ch) ? lower(ch) : upper(ch)));
-      return swap(flipped, { ".": "," });
+
+      // Every . becomes , except the ones at the very end of the line.
+      const ending = flipped.match(/\.*$/)[0];
+      const body = flipped.slice(0, flipped.length - ending.length);
+      const withCommas = swap(body, { ".": "," }) + ending;
+
+      // The first letter after a comma is small: "tAMAM, eVET".
+      return withCommas.replace(/,(\s*)(\p{L})/gu, (all, space, letter) => "," + space + lower(letter));
     }
   },
 

@@ -25,6 +25,7 @@ const PROTECTED = new RegExp(
   [
     /<\/?[a-zA-Z][^>]*>/.source, // HTML tags, e.g. color spans
     /&#?[a-zA-Z0-9]+;/.source, // codes like &lt; &gt; &#39;
+    /\[\/?spoiler[^\]]*\]/.source, // [spoiler open="..."] and [/spoiler] around chat logs
     /\[\[[^\]]*\]\]/.source, // [[links]]
     /%%[\s\S]*?%%/.source, // %% comments %%
     /`[^`]*`/.source, // `code`
