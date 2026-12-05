@@ -61,15 +61,12 @@ function doubleOnce(text, letter) {
     .join("");
 }
 
-// True if the line already looks like "mERHABA, BEN tAVROS": more capitals than small letters.
-// When they are equal ("hA" or "Ha"), it counts as flipped if the first letter is small.
-function looksFlipped(line) {
-  const letters = Array.from(line).filter((ch) => isLetter(ch));
-  const isCapital = (ch) => ch === upper(ch);
-  const capitals = letters.filter(isCapital).length;
-  const smalls = letters.length - capitals;
-  if (capitals === smalls) return letters.length > 0 && !isCapital(letters[0]);
-  return capitals > smalls;
+// Capitals everywhere except the letter of a face, so }:o) and :D stay as they were typed.
+// A face letter comes right after : or ; (or :-) and has no other letter after it.
+function upperExceptFaces(text) {
+  const faceLetter = /([:;]-?)(\p{L})(?!\p{L})/gu;
+  const parts = text.split(faceLetter); // [text, eyes, letter, text, eyes, letter, text, ...]
+  return parts.map((part, i) => (i % 3 === 0 ? upper(part) : part)).join("");
 }
 
 /* ---------- the quirks ---------- */
@@ -82,7 +79,7 @@ module.exports = [
     description: "Küçük harf, 'o,ö' = '0'",
     search: "aradia megido",
     quirk(line) {
-      return swap(lower(line), { o: "0", ö: "0" });
+      return swap(lower(line), { o: "0" });
     }
   },
 
@@ -92,9 +89,17 @@ module.exports = [
     description: "Capitilization ters, '.' = ','",
     search: "tavros nitram",
     quirk(line) {
-      // Flipping a flipped line would turn it back to normal, so it is left as it is.
-      const flipped = looksFlipped(line) ? line : eachLetter(line, (ch) => (ch == upper(ch) ? lower(ch) : upper(ch)));
-      return swap(flipped, { ".": "," });
+      // Every letter capital, except in faces.
+      const capitals = upperExceptFaces(line);
+
+      // Every . becomes , except the ones at the very end of the line.
+      const ending = capitals.match(/\.*$/)[0];
+      const body = capitals.slice(0, capitals.length - ending.length);
+      const withCommas = swap(body, { ".": "," }) + ending;
+
+      // The first letter of the line, and the first letter after . , ! ? or …, is small: "tAMAM, eVET".
+      // Only spaces, quotes and ( may come in between, so a face like }:D keeps its D.
+      return withCommas.replace(/(^|[.,!?…])([\s"'“‘(]*)(\p{L})/gu, (all, mark, between, letter) => mark + between + lower(letter));
     }
   },
 
