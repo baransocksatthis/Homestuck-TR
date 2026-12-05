@@ -3,7 +3,7 @@
 - [[Main File/ACT 5/ACT 5 ACT 1/2010-2018|2010]] · gamzee / karkat
 - [[Main File/ACT 5/ACT 5 ACT 1/2019-2026|2024]] · gamzee / terezi
 - [[Main File/ACT 5/ACT 5 ACT 1/2123|2123]] · gamzee / tavros
-- [[Main File/ACT 5/ACT 5 ACT 1/2201-2300|2221]] · gamzee / equius
+- [[Main File/ACT 5/ACT 5 ACT 1/2210-2221|2221]] · gamzee / equius
 - [[Main File/ACT 5/ACT 5 ACT 1/2401-2500|2475]] · gamzee / eridan
 - [[Main File/ACT 5/ACT 5 ACT 2/2801-2900|2818]] · gamzee / dave
 - [[Main File/ACT 5/ACT 5 ACT 2/3301-3400|3358]] · gamzee / karkat

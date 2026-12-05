@@ -6,10 +6,10 @@
 - [[Main File/ACT 4/1901-1942|1936]] · tavros / jade
 - [[Main File/ACT 5/ACT 5 ACT 1/2100-2122|2122]] · tavros / vriska
 - [[Main File/ACT 5/ACT 5 ACT 1/2123|2123]] · tavros / gamzee
-- [[Main File/ACT 5/ACT 5 ACT 1/2124-2200|2164]] · tavros / nepeta
-- [[Main File/ACT 5/ACT 5 ACT 1/2124-2200|2168]] · tavros / aradia
-- [[Main File/ACT 5/ACT 5 ACT 1/2124-2200|2172-2176]] · tavros / vriska
-- [[Main File/ACT 5/ACT 5 ACT 1/2124-2200|2177]] · tavros / karkat
+- [[Main File/ACT 5/ACT 5 ACT 1/2164-2177|2164]] · tavros / nepeta
+- [[Main File/ACT 5/ACT 5 ACT 1/2164-2177|2168]] · tavros / aradia
+- [[Main File/ACT 5/ACT 5 ACT 1/2164-2177|2172-2176]] · tavros / vriska
+- [[Main File/ACT 5/ACT 5 ACT 1/2164-2177|2177]] · tavros / karkat
 - [[Main File/ACT 5/ACT 5 ACT 1/2301-2400|2350]] · tavros / vriska
 - [[Main File/ACT 5/ACT 5 ACT 1/2301-2400|2369]] · tavros / vriska
 - [[Main File/ACT 5/ACT 5 ACT 1/2301-2400|2370]] · tavros / vriska
