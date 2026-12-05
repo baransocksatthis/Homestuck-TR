@@ -17,3 +17,4 @@ Kıpırdak,,Wiggler
 Grub,,kurtçuk
 Grub sauce,,kurtçuk sosu
 Dansöztor,,dancestor
+sallantısallık,,vacillation
