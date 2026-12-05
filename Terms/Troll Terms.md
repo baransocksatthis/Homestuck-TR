@@ -3,11 +3,16 @@
 %% After adding a term, press Ctrl + P and run "Reload custom dictionaries". %%
 
 %% troll stuff %%
+Alterniya,,alternia
+Alterniyan,,alternian
 çimhalkaları,,lawnring
-solar dönüş,,solar sweep
+solar dönemeç,,solar sweep
 besikozanı,,recuperacoon
 Tiran Hazretleri,,His Honorable Tyranny
 harmansavurucu,,threshecutioner
 Süvaribiçicileri,,cavalreaper
 Yasa koyucu,,Legislacerator
-Scalemate,,Pulludost
+Pulludost,,scalemate
+Kıpırdak,,Wiggler
+Grub,,kurtçuk
+Grub sauce,,kurtçuk sosu
