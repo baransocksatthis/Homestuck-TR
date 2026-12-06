@@ -48,3 +48,13 @@ Huzur,,Serenity
 
 Anne Larva,,mother grub
 Lemonsnout,,Limonburun
+
+%%chumhandlessss%%
+ektoBiyolog,John,ectoBiologist 
+gulyabaniTaklacı,John,ghostyTrickster 
+tırtıklıTerapist,Rose,tentacleTherapist 
+tanrıkafaGeritekno,Dave,turntechGodhead 
+gardenyaGnostik,Jade,gardenGnostic 
+ahirdenAyaklanan,Aradia,apocalypseArisen adiosToreador,Tavros,adiosToreador tandemAfetler,Sollux,twinArmageddons carcinoGenetisyen,Karkat,carcinoGeneticist arsenikCiciotu,Nepeta,arsenicCatnip gamlıAsistanaç,Kanaya,grimAuxiliatrix giyotinCilalayıcı,Terezi,gallowsCalibrator araknidinGüdümü,Vriska,arachnidsGrip cündininTestisi,Equius,centaursTesticle terminalCilve,Gamzee,terminallyCapricious caligulanınAkvaryumu,Eridan,caligulasAquarium cıvıkbalıkCanalıcı,Feferi,cuttlefishCuller gözüpekGizemci,Jane,gutsyGumshoe golgotanınTerörü,Jake,golgothasTerror tütsülüGnostaljik,Roxy,tipsyGnostalgic timaiosTasdikledi,Dirk,timaeusTestified uranüslüUmbra,Calliope,uranianUmbra unutulmazUsanç,Caliborn,undyingUmbrage
+
+John: ectoBiologist/ghostyTrickster = **ektoBiyolog/gulyabaniTaklacı** Rose: tentacleTherapist = **tırtıklıTerapist** Dave: turntechGodhead = **tanrıkafaGeritekno** Jade: gardenGnostic = **gardenyaGnostik** Aradia: apocalypseArisen = **ahirdenAyaklanan** Tavros: adiosToreador (aynı bırakılacak) Sollux: twinArmageddons = **tandemAfetler** Karkat: carcinoGeneticist = **carcinoGenetisyen** Nepeta: arsenicCatnip = **arsenikCiciotu** Kanaya: grimAuxiliatrix = **gamlıAsistanaç** Terezi: gallowsCalibrator = **giyotinCilalayıcı** Vriska: arachnidsGrip = **araknidinGüdümü** Equius: centaursTesticle = **cündininTestisi** Gamzee: terminallyCapricious = **terminalCilve** Eridan: caligulasAquarium = **caligulanınAkvaryumu** Feferi: cuttlefishCuller = **cıvıkbalıkCanalıcı** Jane: gutsyGumshoe = **gözüpekGizemci** Jake: golgothasTerror = **golgotanınTerörü** Roxy: tipsyGnostalgic = **tütsülüGnostaljik** Dirk: timaeusTestified = **timaiosTasdikledi** Calliope: uranianUmbra = **uranüslüUmbra** Caliborn: undyingUmbrage = **unutulmazUsanç**

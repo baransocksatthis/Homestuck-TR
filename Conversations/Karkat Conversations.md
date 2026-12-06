@@ -12,10 +12,10 @@
 - [[Main File/ACT 5/ACT 5 ACT 1/2058-2060|2058]] · karkat / terezi
 - [[Main File/ACT 5/ACT 5 ACT 1/2061-2068|2061]] · karkat / terezi
 - [[Main File/ACT 5/ACT 5 ACT 1/2075-2096|2086]] · karkat / sollux
-- [[Main File/ACT 5/ACT 5 ACT 1/2124-2200|2161]] · karkat / nepeta
-- [[Main File/ACT 5/ACT 5 ACT 1/2124-2200|2177]] · karkat / tavros
-- [[Main File/ACT 5/ACT 5 ACT 1/2124-2200|2178]] · karkat / vriska
-- [[Main File/ACT 5/ACT 5 ACT 1/2201-2300|2296]] · karkat / vriska
+- [[Main File/ACT 5/ACT 5 ACT 1/2155-2163|2161]] · karkat / nepeta
+- [[Main File/ACT 5/ACT 5 ACT 1/2164-2177|2177]] · karkat / tavros
+- [[Main File/ACT 5/ACT 5 ACT 1/2178|2178]] · karkat / vriska
+- 2296 (no page file for this page yet) · karkat / vriska
 - [[Main File/ACT 5/ACT 5 ACT 1/2401-2500|2470]] · karkat / sollux? kinda?
 - [[Main File/ACT 5/ACT 5 ACT 1/2501-2600|2567]] · karkat / kanaya
 - [[Main File/ACT 5/ACT 5 ACT 1/2501-2600|2574]] · karkat / terezi
