@@ -5,7 +5,7 @@
 - [[Main File/ACT 5/ACT 5 ACT 1/2164-2177|2172-2176]] · vriska / tavros
 - [[Main File/ACT 5/ACT 5 ACT 1/2178|2178]] · vriska / karkat
 - [[Main File/ACT 5/ACT 5 ACT 1/2195-2202|2202]] · vriska / doc scratch
-- [[Main File/ACT 5/ACT 5 ACT 1/2203-2207|2204]] · vriska / kanaya
+- [[Main File/ACT 5/ACT 5 ACT 1/2203-2209|2204]] · vriska / kanaya
 - [[Main File/ACT 5/ACT 5 ACT 1/2222-2235|2222]] · vriska / equius
 - 2237 (no page file for this page yet) · vriska / terezi
 - 2244 (no page file for this page yet) · vriska / doc scratch
