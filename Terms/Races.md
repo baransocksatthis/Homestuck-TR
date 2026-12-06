@@ -3,3 +3,4 @@
 %% After adding a term, press Ctrl + P and run "Reload custom dictionaries". %%
 
 toynakcanavar,,hoofbeast
+kascanavar,,musclebeast
