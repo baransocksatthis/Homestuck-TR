@@ -5,6 +5,7 @@
 %% troll stuff %%
 Alterniya,,alternia
 Alterniyan,,alternian
+konut,2003,hive
 çimhalkaları,,lawnring
 solar dönemeç,,solar sweep
 besikozanı,,recuperacoon
