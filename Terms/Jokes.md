@@ -8,3 +8,6 @@ zaman dalaveresi,this is so worth it,time shenanigans
 %% gamzee'nin fucking ve motherfuckinglerini consistent tutmak biraz önemli %%
 amına kodumun,:o) honkhonkhonkhonk,motherfuckin
 kodumun,:o) honkhonkhonkhonk,fuckin
+
+%% vriska %%
+Rahatsız ediyor ve dertleniyor ve işlerime karışıyor! Onun sorunu ne?,,8ugging and fussing and meddling. What's her deal!
