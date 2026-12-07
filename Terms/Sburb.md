@@ -25,6 +25,33 @@ cisimleştirici,,appearifier
 
 sunucu,,client
 
+%% titles %%
+hizmetçi,,maid 
+çırak,,page 
+büyücü,,mage 
+şövalye,,knight 
+haydut,,rogue 
+peri,,sylph 
+kahin,,seer 
+hırsız,,thief 
+varis,,heir 
+ozan,,bard 
+prens,,prince 
+cadı,,witch 
+
+%% aspects %%
+zaman,,time 
+hava,,breath 
+kader,,doom 
+kan,,blood 
+kalp,,heart 
+uzay,,space 
+zihin,,mind 
+ışık,,light 
+boşluk,,void 
+öfke,,rage 
+umut,,hope 
+yaşam,,life
 
 %% Lands %%
 Rüzgar ve Gölgenin Diyarı,,land of wind and shade
