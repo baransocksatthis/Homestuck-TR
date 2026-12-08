@@ -5,6 +5,7 @@
 %% troll stuff %%
 Alterniya,,alternia
 Alterniyan,,alternian
+Acibe,,lusus
 konut,2003,hive
 çimhalkaları,,lawnring
 solar dönemeç,,solar sweep

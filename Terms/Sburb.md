@@ -28,7 +28,7 @@ sunucu,,client
 %% titles %%
 hizmetçi,,maid 
 çırak,,page 
-büyücü,,mage 
+efsuncu,,mage 
 şövalye,,knight 
 haydut,,rogue 
 peri,,sylph 
@@ -41,14 +41,14 @@ cadı,,witch
 
 %% aspects %%
 zaman,,time 
-hava,,breath 
-kader,,doom 
+nefes,,breath 
+yıkım,,doom 
 kan,,blood 
 kalp,,heart 
 uzay,,space 
 zihin,,mind 
 ışık,,light 
-boşluk,,void 
+hiçlik,,void 
 öfke,,rage 
 umut,,hope 
 yaşam,,life
