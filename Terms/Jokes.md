@@ -11,3 +11,5 @@ kodumun,:o) honkhonkhonkhonk,fuckin
 
 %% vriska %%
 Rahatsız ediyor ve dertleniyor ve işlerime karışıyor! Onun sorunu ne?,,8ugging and fussing and meddling. What's her deal!
+
+dangalak,,douchebag

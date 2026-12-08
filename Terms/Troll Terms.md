@@ -5,10 +5,12 @@
 %% troll stuff %%
 Alterniya,,alternia
 Alterniyan,,alternian
+Acibe,,lusus
 konut,2003,hive
 çimhalkaları,,lawnring
 solar dönemeç,,solar sweep
 besikozanı,,recuperacoon
+Büyük Felaket,,the great undoing
 Tiran Hazretleri,,His Honorable Tyranny
 harmansavurucu,,threshecutioner
 Süvaribiçicileri,,cavalreaper
