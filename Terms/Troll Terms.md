@@ -22,3 +22,4 @@ Grub sauce,,kurtçuk sosu
 Dansöztor,,dancestor
 sallantısallık,,vacillation
 scourge,,felaket
+gaming flapstractions,,oyun kanatçıkları
