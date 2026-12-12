@@ -28,3 +28,4 @@ Saldırı Takımı,,team charge
 Belalı Takımı,,team scourge
 Belalı Kardeşler,,scourge sisters
 Kampanya,,campaign
+gaming flapstractions,,oyun kanatçıkları
