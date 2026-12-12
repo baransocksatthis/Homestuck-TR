@@ -8,7 +8,7 @@ Alterniyan,,alternian
 Acibe,,lusus
 konut,2003,hive
 çimhalkaları,,lawnring
-solar dönemeç,,solar sweep
+Solar Dönemeç,,Solar Sweep
 besikozanı,,recuperacoon
 Büyük Felaket,,the great undoing
 Tiran Hazretleri,,His Honorable Tyranny
@@ -19,5 +19,12 @@ Pulludost,,scalemate
 Kıpırdak,,Wiggler
 Grub,,kurtçuk
 Grub sauce,,kurtçuk sosu
+Ata,,ancestor
 Dansöztor,,dancestor
 sallantısallık,,vacillation
+
+%% flarp %%
+Saldırı Takımı,,team charge
+Belalı Takımı,,team scourge
+Belalı Kardeşler,,scourge sisters
+Kampanya,,campaign

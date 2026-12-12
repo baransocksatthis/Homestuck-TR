@@ -6,6 +6,8 @@
 fantom,,sprite
 özfantom,,kernelsprite
 diziven,,echeladder
+kapçalog,,captchalogue
+siladeks,,sylladex
 
 %% cruxology or smth %%
 öz,,crux
@@ -17,6 +19,7 @@ delikmatik,,punch designix
 fenhane,,atheneum
 anlayışın lazerstasyonu,,intellibeam lazerstation
 pernalya defteri,,phernelia registry
+kıyamete mahkum zaman çizgisi,,doomed timeline
 
 %% Gadgets %%
 holoçember,,holopad
@@ -42,7 +45,7 @@ cadı,,witch
 %% aspects %%
 zaman,,time 
 nefes,,breath 
-yıkım,,doom 
+kıyamet,,doom 
 kan,,blood 
 kalp,,heart 
 uzay,,space 
