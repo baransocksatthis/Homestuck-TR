@@ -6,6 +6,7 @@
 zaman dalaveresi,this is so worth it,time shenanigans
 
 %% gamzee'nin fucking ve motherfuckinglerini consistent tutmak biraz önemli %%
+düt düt,,honk
 amına kodumun,:o) honkhonkhonkhonk,motherfuckin
 kodumun,:o) honkhonkhonkhonk,fuckin
 
