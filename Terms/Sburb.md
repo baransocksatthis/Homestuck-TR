@@ -42,6 +42,9 @@ ozan,,bard
 prens,,prince 
 cadı,,witch 
 
+lord,,lord
+
+
 %% aspects %%
 zaman,,time 
 nefes,,breath 
