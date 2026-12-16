@@ -43,6 +43,7 @@ prens,,prince
 cadı,,witch 
 
 lord,,lord
+müz,,muse
 
 
 %% aspects %%
