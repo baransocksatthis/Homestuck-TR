@@ -22,6 +22,7 @@ Grub sauce,,kurtçuk sosu
 Ata,,ancestor
 Dansöztor,,dancestor
 sallantısallık,,vacillation
+kan zümresi,,blood caste
 
 %% flarp %%
 Saldırı Takımı,,team charge

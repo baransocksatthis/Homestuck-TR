@@ -20,6 +20,7 @@ fenhane,,atheneum
 anlayışın lazerstasyonu,,intellibeam lazerstation
 pernalya defteri,,phernelia registry
 kıyamete mahkum zaman çizgisi,,doomed timeline
+tanrı kademesi,,god tier
 
 %% Gadgets %%
 holoçember,,holopad
