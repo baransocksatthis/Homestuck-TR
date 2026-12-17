@@ -24,6 +24,11 @@ Dansöztor,,dancestor
 sallantısallık,,vacillation
 kan zümresi,,blood caste
 
+%% lusus %%
+çiftepegöz,,bicylops
+kıvrak de leon,,pounce de leon
+örümcekana,,spidermom
+
 %% flarp %%
 Saldırı Takımı,,team charge
 Belalı Takımı,,team scourge
