@@ -1,5 +1,6 @@
 oNE PİECE İS REAL
-
+> blu bluh
+>
 
 bUH BUH BHU
   
