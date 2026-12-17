@@ -61,6 +61,9 @@ hiçlik,,void
 umut,,hope 
 yaşam,,life
 
+sınıf,,class
+alan,,aspect
+
 %% Lands %%
 Rüzgar ve Gölgenin Diyarı,,land of wind and shade
 Işık ve Yağmurun Diyarı,,land of light and rain
