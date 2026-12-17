@@ -842,3 +842,117 @@ aranea / jane / roxy https://www.homestuck.com/story/6657 - 6669
 aranea / brain ghost dirk (and jake) https://www.homestuck.com/story/6691 - 6692
 aranea / brain ghost dirk (and jake) https://www.homestuck.com/story/6704 - 6705
 aranea / brain ghost dirk (and jake) https://www.homestuck.com/story/6740 - 6746
+
+
+MONOLOGUES
+rose https://www.homestuck.com/story/180
+rose https://www.homestuck.com/story/200
+john https://www.homestuck.com/story/211
+dave https://www.homestuck.com/story/467
+rose https://www.homestuck.com/story/505
+rose https://www.homestuck.com/story/513
+john https://www.homestuck.com/story/655
+dave https://www.homestuck.com/story/829
+dave https://www.homestuck.com/story/1087
+jade https://www.homestuck.com/story/1406
+jaspersprite https://www.homestuck.com/story/1624
+vriska https://www.homestuck.com/story/2251
+terezi https://www.homestuck.com/story/2263
+vriska https://www.homestuck.com/story/2360
+vriska https://www.homestuck.com/story/2365
+mothersprite https://www.homestuck.com/story/2389
+karkat https://www.homestuck.com/story/2470
+dragonsprite https://www.homestuck.com/story/2571
+aradia / aradia https://www.homestuck.com/story/2590 - 2610
+aradia https://www.homestuck.com/story/2617 - 2618
+aradia https://www.homestuck.com/story/2624
+nannasprite https://www.homestuck.com/story/2795
+davesprite https://www.homestuck.com/story/2840
+john https://www.homestuck.com/story/2878
+jade https://www.homestuck.com/story/3006 - 3007
+jade https://www.homestuck.com/story/3021
+vriska https://www.homestuck.com/story/3086
+jade https://www.homestuck.com/story/3206
+jade https://www.homestuck.com/story/3689 - 3690
+vriska https://www.homestuck.com/story/3694
+vriska https://www.homestuck.com/story/3849 - 3859
+karkat https://www.homestuck.com/story/4003 - 4018
+karkat / karkat https://www.homestuck.com/story/4685 - 4694
+calliope https://www.homestuck.com/story/5015
+caliborn https://www.homestuck.com/story/5137 - 5143
+caliborn https://www.homestuck.com/story/5146 - 5149
+caliborn https://www.homestuck.com/story/5151 - 5153
+caliborn https://www.homestuck.com/story/5170 - 5185
+caliborn https://www.homestuck.com/story/5187 - 5192
+caliborn https://www.homestuck.com/story/5194 - 5202
+john https://www.homestuck.com/story/5362
+roxy https://www.homestuck.com/story/5462 - 5466
+dirk https://www.homestuck.com/story/5514
+jake https://www.homestuck.com/story/5691
+calliope https://www.homestuck.com/story/5694
+jake https://www.homestuck.com/story/5716 - 5723
+erisolsprite https://www.homestuck.com/story/5727 - 5728
+roxy https://www.homestuck.com/story/5735 - 5737
+jade https://www.homestuck.com/story/5892
+jane https://www.homestuck.com/story/5905
+john https://www.homestuck.com/story/6095
+caliborn https://www.homestuck.com/story/6192 - 6193
+john https://www.homestuck.com/story/6207
+john https://www.homestuck.com/story/6209 - 6218
+jade https://www.homestuck.com/story/6228 - 6229
+jane https://www.homestuck.com/story/6342
+dave https://www.homestuck.com/story/6390 - 6392
+john https://www.homestuck.com/story/6417 - 6419
+john https://www.homestuck.com/story/6433 - 6434
+roxy https://www.homestuck.com/story/6462
+aranea https://www.homestuck.com/story/6544 - 6546
+aranea https://www.homestuck.com/story/6549
+roxy https://www.homestuck.com/story/6596
+roxy https://www.homestuck.com/story/6598 - 6599
+dave https://www.homestuck.com/story/6685 - 6689
+jane https://www.homestuck.com/story/6719 - 6720
+jane https://www.homestuck.com/story/6722 - 6723
+rose https://www.homestuck.com/story/6735
+rose https://www.homestuck.com/story/6754
+terezi https://www.homestuck.com/story/6756
+terezi https://www.homestuck.com/story/6758
+aranea https://www.homestuck.com/story/6772
+terezi https://www.homestuck.com/story/6785
+rose https://www.homestuck.com/story/6809 - 6811
+karkat https://www.homestuck.com/story/6821 - 6822
+aranea https://www.homestuck.com/story/6846
+john https://www.homestuck.com/story/6919
+john https://www.homestuck.com/story/6970
+john https://www.homestuck.com/story/7001 - 7002
+terezi https://www.homestuck.com/story/7006
+john https://www.homestuck.com/story/7055 - 7057
+john https://www.homestuck.com/story/7128
+john https://www.homestuck.com/story/7131 - 7132
+john https://www.homestuck.com/story/7137 - 7139
+john https://www.homestuck.com/story/7142 - 7144
+john https://www.homestuck.com/story/7147 - 7156
+terezi https://www.homestuck.com/story/7162
+john https://www.homestuck.com/story/7187
+jane https://www.homestuck.com/story/7192 - 7193
+calliope https://www.homestuck.com/story/7195
+calliope https://www.homestuck.com/story/7197 - 7199
+john https://www.homestuck.com/story/7206 - 7207
+john https://www.homestuck.com/story/7211 - 7219
+john https://www.homestuck.com/story/7231 - 7233
+john https://www.homestuck.com/story/7242 - 7243
+john https://www.homestuck.com/story/7248 - 7249
+john https://www.homestuck.com/story/7262 - 7263
+dragonsprite https://www.homestuck.com/story/7287
+john https://www.homestuck.com/story/7300 - 7301
+john https://www.homestuck.com/story/7308 - 7311
+dave https://www.homestuck.com/story/7317
+john https://www.homestuck.com/story/7360
+john https://www.homestuck.com/story/7477
+calliope https://www.homestuck.com/story/7596
+calliope https://www.homestuck.com/story/7611 - 7616
+calliope https://www.homestuck.com/story/7618 - 7620
+kanaya https://www.homestuck.com/story/7645
+jasprosesprite https://www.homestuck.com/story/7667
+vriska https://www.homestuck.com/story/7692
+vriska https://www.homestuck.com/story/7785 - 7788
+gcatavrosprite https://www.homestuck.com/story/7835
