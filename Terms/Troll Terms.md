@@ -27,7 +27,7 @@ kan zümresi,,blood caste
 %% lusus %%
 çiftepegöz,,bicylops
 kıvrak de leon,,pounce de leon
-örümcekana,,spidermom
+örümcek anne,,spidermom
 
 %% flarp %%
 Saldırı Takımı,,team charge
