@@ -22,6 +22,12 @@ Grub sauce,,kurtçuk sosu
 Ata,,ancestor
 Dansöztor,,dancestor
 sallantısallık,,vacillation
+kan zümresi,,blood caste
+
+%% lusus %%
+çiftepegöz,,bicylops
+kıvrak de leon,,pounce de leon
+örümcek anne,,spidermom
 
 %% flarp %%
 Saldırı Takımı,,team charge

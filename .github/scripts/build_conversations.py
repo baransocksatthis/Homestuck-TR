@@ -14,7 +14,7 @@ OUT_DIR = ROOT / "Conversations"
 MASTERDOC = OUT_DIR / "_masterdoc.md"
 
 # Sections whose file name shouldn't just be "<Name> Conversations".
-SPECIAL_NAMES = {"MEMOS": "Memos", "GROUP CONVOS": "Group Conversations"}
+SPECIAL_NAMES = {"MEMOS": "Memos", "GROUP CONVOS": "Group Conversations", "MONOLOGUES": "Monologues"}
 
 NOTICE = (
     "%% Made automatically from _masterdoc.md. Don't edit this file: changes here get overwritten. "

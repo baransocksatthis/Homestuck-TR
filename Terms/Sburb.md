@@ -20,6 +20,7 @@ fenhane,,atheneum
 anlayışın lazerstasyonu,,intellibeam lazerstation
 pernalya defteri,,phernelia registry
 kıyamete mahkum zaman çizgisi,,doomed timeline
+tanrı kademesi,,god tier
 
 %% Gadgets %%
 holoçember,,holopad
@@ -59,6 +60,9 @@ hiçlik,,void
 öfke,,rage 
 umut,,hope 
 yaşam,,life
+
+sınıf,,class
+alan,,aspect
 
 %% Lands %%
 Rüzgar ve Gölgenin Diyarı,,land of wind and shade
