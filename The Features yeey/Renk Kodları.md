@@ -31,7 +31,7 @@ Sollux, TA, Mituna #a1a100
 
 Karkat, CG #626262
 
-Squarewave, Karkat (Red text), Kankri #ff0000
+Squarewave, CG, Karkat, Kankri #ff0000
 
 Nepeta, AC, Meulin #416600
 
