@@ -1,6 +1,6 @@
 %% Ekleme yaparken #000000 formatında olduğundan emin olun yoksa yaptığınız eklentiyi görmezsiniz %%
 
-John Egbert (EG), Tavrisprite #0715cd
+John Egbert (GT/EB), Tavrisprite #0715cd
 
 Rose Lalonde (TT), Fefetasprite #b536da
 
