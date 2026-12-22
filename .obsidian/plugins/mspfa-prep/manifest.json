@@ -1,0 +1,9 @@
+{
+  "id": "mspfa-prep",
+  "name": "MSPFA Prep",
+  "version": "1.0.0",
+  "minAppVersion": "1.0.0",
+  "description": "Prepares the open page for MSPFA: colors every chat line inside [spoiler open=...] logs with [color=#rrggbb], using the colors in the note \"Renk Kodları.md\".",
+  "author": "Homestuck-TR",
+  "isDesktopOnly": false
+}
