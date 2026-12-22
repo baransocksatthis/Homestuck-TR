@@ -6,8 +6,6 @@ Rose, TT, Fefetasprite #b536da
 
 Dave, TG, Arquiusprite #e00707
 
-Autoresponder, TT #e00707
-
 Jade, GG, Erisolsprite #4ac925
 
 Jane, GG, Nannasprite #00d5f2
@@ -15,6 +13,8 @@ Jane, GG, Nannasprite #00d5f2
 Jake, GT, Jadesprite #1f9400
 
 Dirk, TT, Davesprite #f2a400
+
+Autoresponder, TT #e00707
 
 Roxy, TG #ff6ff2
 
