@@ -6,8 +6,8 @@
 - [[Main File/ACT 5/ACT 5 ACT 1/2124-2154|2146]] · aradia / sollux
 - [[Main File/ACT 5/ACT 5 ACT 1/2164-2177|2168]] · aradia / tavros
 - [[Main File/ACT 5/ACT 5 ACT 1/2179-2194|2193]] · aradia / nepeta
-- 2238 (no page file for this page yet) · aradia / terezi
-- 2246 (no page file for this page yet) · aradia / vriska
+- [[Main File/ACT 5/ACT 5 ACT 1/2236-2253|2238]] · aradia / terezi
+- [[Main File/ACT 5/ACT 5 ACT 1/2236-2253|2246]] · aradia / vriska
 - 2276 (no page file for this page yet) · aradia / vriska
 - 2278-2288 (no page file for this page yet) · aradia / equius
 - [[Main File/ACT 5/ACT 5 ACT 1/2501-2600|2590-2624]] · past aradia / future aradia  / current aradia
