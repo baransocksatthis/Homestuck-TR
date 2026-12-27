@@ -14,6 +14,7 @@
  *   label        (optional) the name in capitals, without the colon, e.g. "KARKAT". Lines starting with
  *                KARKAT: are then found just like CG: lines. The spelling must match exactly:
  *                "Karkat:", "KARKAT :" and "KARKATFANTOM:" are left alone.
+ *                Use Turkish capitals: "EQUİUS", not "EQUIUS".
  *   keepHandle   (optional) leave out to keep the chat handle or name (CG:, KARKAT:) untouched.
  *                Set to false if the quirk should change it too.
  *   quirk(line)  gets ONE line of text and returns the changed line.
@@ -79,7 +80,7 @@ module.exports = [
   {
     name: "Aradia Megido",
     handle: "AA",
-    label: "ARADIA",
+    label: "ARADİA",
     description: "Küçük harf, 'o,ö' = '0'",
     search: "aradia megido",
     quirk(line) {
@@ -157,7 +158,7 @@ module.exports = [
   {
     name: "Terezi Pyrope",
     handle: "GC",
-    label: "TEREZI",
+    label: "TEREZİ",
     description: "Büyük harf, 'E' = '3', 'A' = '4', 'I' = '1', 'İ' = '1'",
     search: "terezi pyrope",
     quirk(line) {
@@ -168,7 +169,7 @@ module.exports = [
   {
     name: "Vriska Serket",
     handle: "AG",
-    label: "VRISKA",
+    label: "VRİSKA",
     description: "b = 8, 8 extravaganza ::::)",
     search: "vriska serket ag 8",
     quirk(line) {
@@ -198,7 +199,7 @@ module.exports = [
   {
     name: "Equius Zahhak",
     handle: "CT",
-    label: "EQUIUS",
+    label: "EQUİUS",
     description: "D -->, 'ks' = '%'",
     search: "equius zahhak",
     quirk(line) {
@@ -241,7 +242,7 @@ module.exports = [
   {
     name: "Eridan Ampora",
     handle: "CA",
-    label: "ERIDAN",
+    label: "ERİDAN",
     description: "'v' = 'vv'",
     search: "eridan ampora",
     quirk(line) {
@@ -252,7 +253,7 @@ module.exports = [
   {
     name: "Feferi Peixes",
     handle: "CC",
-    label: "FEFERI",
+    label: "FEFERİ",
     description: "'h' = ')(', 'E' = '-E'",
     search: "feferi peixes",
     quirk(line) {
