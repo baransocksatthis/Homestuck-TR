@@ -10,9 +10,9 @@
 - [[Main File/ACT 5/ACT 5 ACT 1/2164-2177|2168]] · tavros / aradia
 - [[Main File/ACT 5/ACT 5 ACT 1/2164-2177|2172-2176]] · tavros / vriska
 - [[Main File/ACT 5/ACT 5 ACT 1/2164-2177|2177]] · tavros / karkat
-- [[Main File/ACT 5/ACT 5 ACT 1/2301-2400|2350]] · tavros / vriska
-- [[Main File/ACT 5/ACT 5 ACT 1/2301-2400|2369]] · tavros / vriska
-- [[Main File/ACT 5/ACT 5 ACT 1/2301-2400|2370]] · tavros / vriska
+- [[2236-2253|2350]] · tavros / vriska
+- [[2236-2253|2369]] · tavros / vriska
+- [[2236-2253|2370]] · tavros / vriska
 - [[Main File/ACT 5/ACT 5 ACT 2/3001-3100|3049-3057]] · tavros / jade
 - [[Main File/ACT 5/ACT 5 ACT 2/3001-3100|3057-3067]] · tavros / vriska
 - [[Main File/ACT 6/ACT 6 ACT 3/4817-4900|4839-4840]] · tavros / vriska

@@ -14,10 +14,10 @@
 - 2276 (no page file for this page yet) · vriska / aradia
 - 2296 (no page file for this page yet) · vriska / karkat
 - 2297 (no page file for this page yet) · vriska / karkat
-- [[Main File/ACT 5/ACT 5 ACT 1/2301-2400|2350]] · vriska / tavros
-- [[Main File/ACT 5/ACT 5 ACT 1/2301-2400|2356]] · vriska / kanaya
-- [[Main File/ACT 5/ACT 5 ACT 1/2301-2400|2369]] · vriska / tavros
-- [[Main File/ACT 5/ACT 5 ACT 1/2301-2400|2370]] · vriska / tavros
+- [[2236-2253|2350]] · vriska / tavros
+- [[2236-2253|2356]] · vriska / kanaya
+- [[2236-2253|2369]] · vriska / tavros
+- [[2236-2253|2370]] · vriska / tavros
 - [[Main File/ACT 5/ACT 5 ACT 2/2626-2700|2653]] · vriska / john
 - [[Main File/ACT 5/ACT 5 ACT 2/2626-2700|2661-2663]] · vriska / john
 - [[Main File/ACT 5/ACT 5 ACT 2/2626-2700|2672-2674]] · vriska / john

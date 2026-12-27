@@ -13,9 +13,9 @@
 - [[Main File/ACT 4/1601-1700|1624]] · jaspersprite
 - 2251 (no page file for this page yet) · vriska
 - 2263 (no page file for this page yet) · terezi
-- [[Main File/ACT 5/ACT 5 ACT 1/2301-2400|2360]] · vriska
-- [[Main File/ACT 5/ACT 5 ACT 1/2301-2400|2365]] · vriska
-- [[Main File/ACT 5/ACT 5 ACT 1/2301-2400|2389]] · mothersprite
+- [[2236-2253|2360]] · vriska
+- [[2236-2253|2365]] · vriska
+- [[2236-2253|2389]] · mothersprite
 - [[Main File/ACT 5/ACT 5 ACT 1/2401-2500|2470]] · karkat
 - [[Main File/ACT 5/ACT 5 ACT 1/2501-2600|2571]] · dragonsprite
 - [[Main File/ACT 5/ACT 5 ACT 1/2501-2600|2590-2610]] · aradia / aradia
