@@ -48,6 +48,7 @@ Huzur,,Serenity
 
 Anne Larva,,mother grub
 Lemonsnout,,Limonburun
+Markiz İplikdar Aklızehir,,Marquise Spinneret Mindfang
 
 %%chumhandlessss%%
 ektoBiyolog,John,ectoBiologist 
