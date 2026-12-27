@@ -81,7 +81,7 @@ module.exports = [
   {
     name: "Aradia Megido",
     handle: "AA",
-    label: "ARADİA",
+    label: ["ARADİA", "ARADİABOT"],
     description: "Küçük harf, 'o,ö' = '0'",
     search: "aradia megido",
     quirk(line) {
