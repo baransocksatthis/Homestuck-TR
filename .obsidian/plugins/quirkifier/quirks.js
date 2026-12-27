@@ -15,6 +15,7 @@
  *                KARKAT: are then found just like CG: lines. The spelling must match exactly:
  *                "Karkat:", "KARKAT :" and "KARKATFANTOM:" are left alone.
  *                Use Turkish capitals: "EQUİUS", not "EQUIUS".
+ *                For several names, write a list: label: ["KARKAT", "KARKİTTY"].
  *   keepHandle   (optional) leave out to keep the chat handle or name (CG:, KARKAT:) untouched.
  *                Set to false if the quirk should change it too.
  *   quirk(line)  gets ONE line of text and returns the changed line.

@@ -117,21 +117,31 @@ function loadQuirks(code) {
       throw new Error(`"${q.name}": handle must be 2 or 3 capital letters, like "CG".`);
     }
     if (q.label === undefined) return;
-    if (typeof q.label !== "string" || !/^\p{Lu}{2,}$/u.test(q.label)) {
-      throw new Error(`"${q.name}": label must be a name in capital letters without the colon, like "KARKAT".`);
+    const names = labelsOf(q);
+    if (!names.length || !names.every((name) => typeof name === "string" && /^\p{Lu}{2,}$/u.test(name))) {
+      throw new Error(
+        `"${q.name}": label must be a name in capital letters without the colon, like "KARKAT", or a list like ["KARKAT", "KARKİTTY"].`
+      );
     }
-    if (newLabels.has(q.label) && newLabels.get(q.label) !== speakerOf(q)) {
-      throw new Error(`"${q.name}": label "${q.label}" is already used with a different handle.`);
+    for (const name of names) {
+      if (newLabels.has(name) && newLabels.get(name) !== speakerOf(q)) {
+        throw new Error(`"${q.name}": label "${name}" is already used by another character.`);
+      }
+      newLabels.set(name, speakerOf(q));
     }
-    newLabels.set(q.label, speakerOf(q));
   });
   labels = newLabels;
   return list;
 }
 
-/** What a quirk's lines are filed under: its handle, or its name if it has no handle. */
+/** A quirk's names as a list: label can be one name or several. */
+function labelsOf(quirk) {
+  return quirk.label === undefined ? [] : [].concat(quirk.label);
+}
+
+/** What a quirk's lines are filed under: its handle, or its first name if it has no handle. */
 function speakerOf(quirk) {
-  return quirk.handle || quirk.label;
+  return quirk.handle || labelsOf(quirk)[0];
 }
 
 /**
