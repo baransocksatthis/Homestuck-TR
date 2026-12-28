@@ -7,17 +7,17 @@
 - [[Main File/ACT 5/ACT 5 ACT 1/2195-2202|2202]] · vriska / doc scratch
 - [[Main File/ACT 5/ACT 5 ACT 1/2203-2209|2204]] · vriska / kanaya
 - [[Main File/ACT 5/ACT 5 ACT 1/2222-2235|2222]] · vriska / equius
-- 2237 (no page file for this page yet) · vriska / terezi
-- 2244 (no page file for this page yet) · vriska / doc scratch
-- 2246 (no page file for this page yet) · vriska / aradia
-- 2258 (no page file for this page yet) · vriska / terezi
+- [[Main File/ACT 5/ACT 5 ACT 1/2236-2253|2237]] · vriska / terezi
+- [[Main File/ACT 5/ACT 5 ACT 1/2236-2253|2244]] · vriska / doc scratch
+- [[Main File/ACT 5/ACT 5 ACT 1/2236-2253|2246]] · vriska / aradia
+- [[Main File/ACT 5/ACT 5 ACT 1/2254-2275|2258]] · vriska / terezi
 - 2276 (no page file for this page yet) · vriska / aradia
-- 2296 (no page file for this page yet) · vriska / karkat
-- 2297 (no page file for this page yet) · vriska / karkat
-- [[Main File/ACT 5/ACT 5 ACT 1/2301-2400|2350]] · vriska / tavros
-- [[Main File/ACT 5/ACT 5 ACT 1/2301-2400|2356]] · vriska / kanaya
-- [[Main File/ACT 5/ACT 5 ACT 1/2301-2400|2369]] · vriska / tavros
-- [[Main File/ACT 5/ACT 5 ACT 1/2301-2400|2370]] · vriska / tavros
+- [[Main File/ACT 5/ACT 5 ACT 1/2286-2296|2296]] · vriska / karkat
+- [[Main File/ACT 5/ACT 5 ACT 1/2297-2311|2297]] · vriska / karkat
+- [[Main File/ACT 5/ACT 5 ACT 1/2327-2400|2350]] · vriska / tavros
+- [[Main File/ACT 5/ACT 5 ACT 1/2327-2400|2356]] · vriska / kanaya
+- [[Main File/ACT 5/ACT 5 ACT 1/2327-2400|2369]] · vriska / tavros
+- [[Main File/ACT 5/ACT 5 ACT 1/2327-2400|2370]] · vriska / tavros
 - [[Main File/ACT 5/ACT 5 ACT 2/2626-2700|2653]] · vriska / john
 - [[Main File/ACT 5/ACT 5 ACT 2/2626-2700|2661-2663]] · vriska / john
 - [[Main File/ACT 5/ACT 5 ACT 2/2626-2700|2672-2674]] · vriska / john

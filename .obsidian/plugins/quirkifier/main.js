@@ -8,7 +8,7 @@
  *
  * Parts of the text that are formatting, not words, are hidden from the quirk so it can't break them:
  * color tags like <span style="color:#008282">, codes like &lt;, [[links]], %% comments %%,
- * `code`, web addresses. The chat handle (GC:, CG:, ...) and the color tags around a line are cut off
+ * `code`, web addresses. The chat handle or name (CG:, KARKAT:) and the color tags around a line are cut off
  * first, so the start and end of what the quirk gets are the start and end of the words themselves.
  *
  * Asterisks are escaped afterwards (* becomes \*), so they show up instead of making text italic.
@@ -36,8 +36,11 @@ const PROTECTED = new RegExp(
 const PLACEHOLDER_BASE = 0xe000; // Unicode "private use" characters: never in real text, never letters
 const PLACEHOLDER = /[-]/g;
 // What can come before the words: spaces, quote marks, list bullets. (>:] is a face, not a quote mark.)
-const LINE_START = /^(?:\s+|>(?=[\s>]|[A-Z]{2,3}:)|(?:[-*+]|\d+[.)])\s+)/;
-const HANDLE = /^[A-Z]{2,3}:\s?/;
+const LINE_START = /^(?:\s+|>(?=[\s>])|(?:[-*+]|\d+[.)])\s+)/;
+// Who is talking: capital letters with a colon right after them. findSpeaker decides if it counts.
+const SPEAKER = /^(\p{Lu}+):\s?/u;
+// The names from quirks.js that count as a speaker, and whose they are: { KARKAT: "CG" }.
+let labels = new Map();
 
 /* ---------- helpers that quirks.js can use ---------- */
 
@@ -105,6 +108,7 @@ function loadQuirks(code) {
   new Function("module", ...names, code)(module, ...names.map((n) => helpers[n]));
   const list = module.exports;
   if (!Array.isArray(list)) throw new Error("quirks.js must end with module.exports = [ ... ];");
+  const newLabels = new Map();
   list.forEach((q, i) => {
     if (!q || typeof q.name !== "string" || typeof q.quirk !== "function") {
       throw new Error(`Quirk number ${i + 1} needs a name and a quirk(line) function.`);
@@ -112,8 +116,45 @@ function loadQuirks(code) {
     if (q.handle !== undefined && !/^[A-Z]{2,3}$/.test(q.handle)) {
       throw new Error(`"${q.name}": handle must be 2 or 3 capital letters, like "CG".`);
     }
+    if (q.label === undefined) return;
+    const names = labelsOf(q);
+    if (!names.length || !names.every((name) => typeof name === "string" && /^\p{Lu}{2,}$/u.test(name))) {
+      throw new Error(
+        `"${q.name}": label must be a name in capital letters without the colon, like "KARKAT", or a list like ["KARKAT", "KARKİTTY"].`
+      );
+    }
+    for (const name of names) {
+      if (newLabels.has(name) && newLabels.get(name) !== speakerOf(q)) {
+        throw new Error(`"${q.name}": label "${name}" is already used by another character.`);
+      }
+      newLabels.set(name, speakerOf(q));
+    }
   });
+  labels = newLabels;
   return list;
+}
+
+/** A quirk's names as a list: label can be one name or several. */
+function labelsOf(quirk) {
+  return quirk.label === undefined ? [] : [].concat(quirk.label);
+}
+
+/** What a quirk's lines are filed under: its handle, or its first name if it has no handle. */
+function speakerOf(quirk) {
+  return quirk.handle || labelsOf(quirk)[0];
+}
+
+/**
+ * The speaker text starts with: ["CG", length of "CG: "], or null. "KARKAT:" gives "CG" too, so a name
+ * and its handle are the same person. Handles are any 2-3 capital letters; a name must be spelled
+ * exactly like a label in quirks.js, so "Karkat:", "KARKAT :" and "KARKATFANTOM:" are not speakers.
+ */
+function findSpeaker(text) {
+  const match = text.match(SPEAKER);
+  if (!match) return null;
+  const [all, name] = match;
+  if (labels.has(name)) return [labels.get(name), all.length];
+  return /^[A-Z]{2,3}$/.test(name) ? [name, all.length] : null;
 }
 
 /* ---------- applying a quirk safely ---------- */
@@ -134,12 +175,17 @@ function splitLine(masked, kept, keepHandle) {
   let handleName = null;
   while (start < masked.length) {
     const rest = masked.slice(start);
-    const handle = !handleDone && rest.match(HANDLE);
-    if (handle) {
-      handleName = handle[0].replace(/:\s?$/, "");
+    const speaker = handleDone ? null : findSpeaker(rest);
+    if (speaker) {
+      handleName = speaker[0];
       if (!keepHandle) break;
-      start += handle[0].length;
+      start += speaker[1];
       handleDone = true;
+      continue;
+    }
+    // A quote mark stuck to the speaker: ">CG: ..."
+    if (!handleDone && rest[0] === ">" && findSpeaker(rest.slice(1))) {
+      start += 1;
       continue;
     }
     // After the handle only spaces and tags are skipped: a > or - there belongs to the words.
@@ -163,7 +209,7 @@ function maskLine(line) {
   return [masked, kept];
 }
 
-/** The chat handle a line starts with ("CG"), or null. A handle with nothing after it doesn't count. */
+/** The chat handle of a line that starts with "CG:" or "KARKAT:", or null. With nothing after it, it doesn't count. */
 function lineHandle(line) {
   const [masked, kept] = maskLine(line);
   const [, words, , handle] = splitLine(masked, kept, true);
@@ -176,7 +222,7 @@ function quirksInText(text, quirks) {
   for (const line of text.split("\n")) {
     const handle = lineHandle(line);
     if (!handle || found[handle]) continue;
-    const matching = quirks.filter((q) => q.handle === handle);
+    const matching = quirks.filter((q) => speakerOf(q) === handle);
     if (matching.length) found[handle] = matching;
   }
   return found;
@@ -325,7 +371,7 @@ class Quirkifier extends obsidian.Plugin {
   async onload() {
     this.addCommand({
       id: "quirkify-conversation",
-      name: "Quirkify conversation (by chumhandle)",
+      name: "Quirkify conversation (by chumhandle or name)",
       editorCallback: (editor) => this.quirkifyConversation(editor),
     });
     this.addCommand({
@@ -382,7 +428,7 @@ class Quirkifier extends obsidian.Plugin {
     new QuirkPicker(this, editor, quirks, preview.length > 120 ? preview.slice(0, 120) + "…" : preview).open();
   }
 
-  /** Quirks every line by the chumhandle it starts with: the selected lines, or the entire file. */
+  /** Quirks every line by the chumhandle or name it starts with: the selected lines, or the entire file. */
   async quirkifyConversation(editor) {
     let quirks;
     try {
@@ -407,7 +453,7 @@ class Quirkifier extends obsidian.Plugin {
     const found = quirksInText(text, quirks);
     const handles = Object.keys(found);
     if (!handles.length) {
-      new obsidian.Notice("Quirk'i olan bir chumhandle bulunamadı (ör. CG:).");
+      new obsidian.Notice("Quirk'i olan bir chumhandle veya isim bulunamadı (ör. CG: ya da KARKAT:).");
       return;
     }
 

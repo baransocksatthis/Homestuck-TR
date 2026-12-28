@@ -11,8 +11,13 @@
  *   search       (optional) extra words that find it when typed in the menu, e.g. "gc latula".
  *   handle       (optional) the chumhandle, e.g. "CG". "Quirkify conversation" uses it to find the
  *                lines this quirk belongs to. If two quirks have the same handle, it asks which one.
- *   keepHandle   (optional) leave out to keep the chat handle (GC:, CG:, ...) untouched.
- *                Set to false if the quirk should change the handle too.
+ *   label        (optional) the name in capitals, without the colon, e.g. "KARKAT". Lines starting with
+ *                KARKAT: are then found just like CG: lines. The spelling must match exactly:
+ *                "Karkat:", "KARKAT :" and "KARKATFANTOM:" are left alone.
+ *                Use Turkish capitals: "EQUİUS", not "EQUIUS".
+ *                For several names, write a list: label: ["KARKAT", "KARKİTTY"].
+ *   keepHandle   (optional) leave out to keep the chat handle or name (CG:, KARKAT:) untouched.
+ *                Set to false if the quirk should change it too.
  *   quirk(line)  gets ONE line of text and returns the changed line.
  *                It can also be quirk(line, count = 0): count is how many lines this character
  *                had before this one in the file. Only "Quirkify conversation" counts; it is
@@ -76,6 +81,7 @@ module.exports = [
   {
     name: "Aradia Megido",
     handle: "AA",
+    label: ["ARADİA", "ARADİABOT"],
     description: "Küçük harf, 'o,ö' = '0'",
     search: "aradia megido",
     quirk(line) {
@@ -86,6 +92,7 @@ module.exports = [
   {
     name: "Tavros Nitram",
     handle: "AT",
+    label: "TAVROS",
     description: "Capitilization ters, '.' = ','",
     search: "tavros nitram",
     quirk(line) {
@@ -106,6 +113,7 @@ module.exports = [
   {
     name: "Sollux Captor",
     handle: "TA",
+    label: "SOLLUX",
     description: "double ii, ",
     search: "sollux captor",
     quirk(line) {
@@ -117,6 +125,7 @@ module.exports = [
   {
     name: "Karkat Vantas",
     handle: "CG",
+    label: "KARKAT",
     description: "Büyük harf",
     search: "karkat vantas",
     quirk(line) {
@@ -127,6 +136,7 @@ module.exports = [
   {
     name: "Nepeta Leijon",
     handle: "AC",
+    label: "NEPETA",
     description: "Başta \":33 <\"",
     search: "nepeta leijon",
     quirk(line) {
@@ -138,6 +148,7 @@ module.exports = [
   {
     name: "Kanaya Maryam",
     handle: "GA",
+    label: "KANAYA",
     description: "Capitilize each word",
     search: "kanaya maryam",
     quirk(line) {
@@ -148,6 +159,7 @@ module.exports = [
   {
     name: "Terezi Pyrope",
     handle: "GC",
+    label: "TEREZİ",
     description: "Büyük harf, 'E' = '3', 'A' = '4', 'I' = '1', 'İ' = '1'",
     search: "terezi pyrope",
     quirk(line) {
@@ -158,6 +170,7 @@ module.exports = [
   {
     name: "Vriska Serket",
     handle: "AG",
+    label: "VRİSKA",
     description: "b = 8, 8 extravaganza ::::)",
     search: "vriska serket ag 8",
     quirk(line) {
@@ -187,6 +200,7 @@ module.exports = [
   {
     name: "Equius Zahhak",
     handle: "CT",
+    label: "EQUİUS",
     description: "D -->, 'ks' = '%'",
     search: "equius zahhak",
     quirk(line) {
@@ -199,6 +213,7 @@ module.exports = [
   {
     name: "Gamzee Makara Pre-Sgrub",
     handle: "TC",
+    label: "GAMZEE",
     description: "Büyük Küçük",
     search: "gamzee makara (Pre-Sgrub)",
     quirk(line, count = 0) {
@@ -210,6 +225,7 @@ module.exports = [
   {
     name: "Gamzee Makara Post-Sgrub",
     handle: "TC",
+    label: "GAMZEE",
     description: "Büyük Küçük, boşluk ve noktalama da sayılır",
     search: "gamzee makara (Post-Sgrub)",
     quirk(line, count = 0) {
@@ -227,6 +243,7 @@ module.exports = [
   {
     name: "Eridan Ampora",
     handle: "CA",
+    label: "ERİDAN",
     description: "'v' = 'vv'",
     search: "eridan ampora",
     quirk(line) {
@@ -237,6 +254,7 @@ module.exports = [
   {
     name: "Feferi Peixes",
     handle: "CC",
+    label: "FEFERİ",
     description: "'h' = ')(', 'E' = '-E'",
     search: "feferi peixes",
     quirk(line) {
