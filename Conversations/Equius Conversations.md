@@ -3,6 +3,6 @@
 - [[Main File/ACT 5/ACT 5 ACT 1/2155-2163|2162]] · equius / nepeta
 - [[Main File/ACT 5/ACT 5 ACT 1/2210-2221|2221]] · equius / gamzee
 - [[Main File/ACT 5/ACT 5 ACT 1/2222-2235|2222]] · equius / vriska
-- 2278-2288 (no page file for this page yet) · equius / aradia
+- [[Main File/ACT 5/ACT 5 ACT 1/2276-2285|2278-2288]] · equius / aradia
 - [[Main File/ACT 5/ACT 5 ACT 2/2801-2900|2825-2829]] · equius / dave
 - [[Main File/ACT 5/ACT 5 ACT 2/3401-3500|3431]] · equius / karkat
