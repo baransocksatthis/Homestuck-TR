@@ -11,7 +11,7 @@
 - [[Main File/ACT 5/ACT 5 ACT 1/2236-2253|2244]] · vriska / doc scratch
 - [[Main File/ACT 5/ACT 5 ACT 1/2236-2253|2246]] · vriska / aradia
 - [[Main File/ACT 5/ACT 5 ACT 1/2254-2275|2258]] · vriska / terezi
-- 2276 (no page file for this page yet) · vriska / aradia
+- [[Main File/ACT 5/ACT 5 ACT 1/2276-2285|2276]] · vriska / aradia
 - [[Main File/ACT 5/ACT 5 ACT 1/2286-2296|2296]] · vriska / karkat
 - [[Main File/ACT 5/ACT 5 ACT 1/2297-2311|2297]] · vriska / karkat
 - [[Main File/ACT 5/ACT 5 ACT 1/2327-2400|2350]] · vriska / tavros
